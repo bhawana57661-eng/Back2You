@@ -1,47 +1,2376 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Back2You — Website coming soon." />
-  <title>Back2You | Coming Soon</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <title>Back2You — JECRC University | Smart Lost &amp; Found Portal</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display), Inter (UI), JetBrains Mono (Tickets & AI Metrics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            jecrc: {
+              50: '#FEF2F2',
+              100: '#FEE2E2',
+              500: '#EF4444',
+              600: '#DC2626',
+              700: '#B91C1C',
+              800: '#991B1B',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS: CRISP SAAS LIGHT MODE (DEFAULT) & MATTE OBSIDIAN DARK MODE
+       ========================================================================= */
+    :root,
+    html[data-theme="light"] {
+      --bg-canvas: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: #EEF2F6;
+      --bg-nav: rgba(255, 255, 255, 0.86);
+      --border-hairline: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+      --card-shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --modal-backdrop: rgba(15, 23, 42, 0.48);
+      --scroll-thumb: rgba(100, 116, 139, 0.25);
+      --scroll-thumb-hover: rgba(100, 116, 139, 0.45);
+      --hero-grad: radial-gradient(900px 320px at 85% -20%, rgba(220, 38, 38, 0.07), transparent 65%), radial-gradient(700px 280px at 15% -10%, rgba(79, 70, 229, 0.06), transparent 65%);
+    }
+
+    html[data-theme="dark"] {
+      --bg-canvas: #09090B;
+      --bg-card: #111115;
+      --bg-subtle: #18181E;
+      --bg-hover: #1E1E26;
+      --bg-nav: rgba(9, 9, 11, 0.84);
+      --border-hairline: #22222A;
+      --border-strong: #32323E;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 16px rgba(0, 0, 0, 0.25);
+      --card-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      --modal-backdrop: rgba(0, 0, 0, 0.72);
+      --scroll-thumb: rgba(148, 163, 184, 0.22);
+      --scroll-thumb-hover: rgba(148, 163, 184, 0.42);
+      --hero-grad: radial-gradient(900px 340px at 85% -20%, rgba(220, 38, 38, 0.14), transparent 65%), radial-gradient(700px 280px at 15% -10%, rgba(79, 70, 229, 0.12), transparent 65%);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      background-image: var(--hero-grad);
+      background-repeat: no-repeat;
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    /* Semantic Surface Helpers */
+    .surface-canvas { background-color: var(--bg-canvas); }
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--card-shadow);
+    }
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+    .surface-nav {
+      background-color: var(--bg-nav);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .text-ink { color: var(--text-primary); }
+    .text-ink-2 { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+    .border-hairline { border-color: var(--border-hairline); }
+
+    .card-interactive {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-interactive:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Inputs & Selects */
+    .ui-input {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ui-input:focus {
+      outline: none;
+      border-color: #DC2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+    .ui-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--scroll-thumb-hover);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Modal Entrance Animation */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel {
+      animation: modalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Ticket Highlight Flash */
+    @keyframes ticketPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+      35%      { box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.35); border-color: #DC2626; }
+    }
+    .ticket-flash {
+      animation: ticketPulse 1.4s ease-out 2;
+    }
+
+    /* AI Sparkle Shimmer Badge */
+    .ai-badge {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.13) 0%, rgba(124, 58, 237, 0.15) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #4F46E5;
+    }
+    html[data-theme="dark"] .ai-badge {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22) 0%, rgba(139, 92, 246, 0.24) 100%);
+      border: 1px solid rgba(129, 140, 248, 0.42);
+      color: #A5B4FC;
+    }
+  </style>
 </head>
-<body>
-  <main class="container">
-    <section class="card" aria-labelledby="site-title">
-      <div class="card-header">
-        <span class="badge">
-          <span class="status-dot" aria-hidden="true"></span>
-          Deployment Ready
-        </span>
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
-          Theme
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================================
+       1. STICKY GLASSMORPHIC TOP NAVBAR
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 surface-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="brandResetBtn" type="button" class="flex items-center gap-2.5 text-left group cursor-pointer" title="Reset filters">
+          <!-- Custom Inline SVG Logo Mark ("B2Y" in Crimson/Obsidian Squircle) -->
+          <svg class="w-9 h-9 rounded-xl shadow-sm transition-transform group-hover:scale-105 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Back2You Logo">
+            <rect width="40" height="40" rx="11" fill="#0F172A" />
+            <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10.25" stroke="#DC2626" stroke-opacity="0.45" stroke-width="1.5" />
+            <path d="M29 0H40V11L29 0Z" fill="#DC2626" opacity="0.9" />
+            <text x="19" y="25.5" text-anchor="middle" fill="#F8FAFC" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.5">B2Y</text>
+            <circle cx="33.5" cy="27.5" r="2.2" fill="#DC2626" />
+          </svg>
+          <div class="leading-tight">
+            <div class="font-display font-extrabold text-[16px] tracking-tight text-ink flex items-center gap-1.5">
+              <span>Back2You</span>
+              <span class="hidden sm:inline-block font-mono text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-jecrc-600/10 text-jecrc-600 border border-jecrc-600/20">AI</span>
+            </div>
+            <div class="font-mono text-[9.5px] tracking-[0.14em] uppercase text-muted">
+              JECRC UNIVERSITY · JAIPUR
+            </div>
+          </div>
         </button>
       </div>
 
-      <h1 id="site-title">Back2You</h1>
-      <p class="subtitle">
-        Our website is currently in development. This placeholder deployment is live and ready to be replaced with the full release.
-      </p>
+      <!-- Global Quick Search (Press '/' to focus) -->
+      <div class="hidden md:flex flex-1 max-w-md relative">
+        <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          id="globalSearch"
+          type="text"
+          placeholder="Search items, B2Y ticket IDs, or campus blocks..."
+          autocomplete="off"
+          class="ui-input w-full h-9 pl-9 pr-12 rounded-xl text-[13px]"
+        />
+        <kbd class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-[10px] px-1.5 py-0.5 rounded surface-subtle text-muted">
+          /
+        </kbd>
+      </div>
 
-      <div class="meta">
-        <div class="meta-item">
-          <span class="meta-label">Status</span>
-          <span class="meta-value">Building</span>
+      <!-- Right Controls: Role Switcher + Theme Toggle + Project Info -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Segmented Role Switcher -->
+        <div class="surface-subtle rounded-xl p-0.5 flex items-center gap-0.5" role="tablist" aria-label="Portal role switcher">
+          <button
+            id="roleStudentBtn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="px-2.5 sm:px-3 py-1.5 rounded-[10px] text-[12px] font-semibold transition cursor-pointer"
+          >
+            Student Portal
+          </button>
+          <button
+            id="roleAdminBtn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="px-2.5 sm:px-3 py-1.5 rounded-[10px] text-[12px] font-semibold transition cursor-pointer flex items-center gap-1.5"
+          >
+            <span>DSW Admin</span>
+            <span id="navClaimDot" class="hidden w-1.5 h-1.5 rounded-full bg-jecrc-600"></span>
+          </button>
         </div>
-        <div class="meta-item">
-          <span class="meta-label">Environment</span>
-          <span class="meta-value">Vercel Static</span>
+
+        <!-- Theme Toggle (Light / Dark) -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          title="Toggle Dark / Light Mode"
+          aria-label="Toggle color theme"
+          class="w-9 h-9 rounded-xl surface-subtle hover:border-[var(--border-strong)] flex items-center justify-center text-ink-2 hover:text-ink transition cursor-pointer"
+        >
+          <svg id="sunIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <line x1="12" y1="2" x2="12" y2="4" /><line x1="12" y1="20" x2="12" y2="22" />
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" /><line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+            <line x1="2" y1="12" x2="4" y2="12" /><line x1="20" y1="12" x2="22" y2="12" />
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" /><line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <!-- Project Info / DDAL Team Credits Button -->
+        <button
+          id="projectInfoBtn"
+          type="button"
+          class="h-9 px-3 rounded-xl surface-subtle hover:border-[var(--border-strong)] flex items-center gap-1.5 text-[12px] font-semibold text-ink-2 hover:text-ink transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-jecrc-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span class="hidden sm:inline">Project Info</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Strip -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          id="mobileSearch"
+          type="text"
+          placeholder="Search items, B2Y ticket IDs, or blocks..."
+          class="ui-input w-full h-9 pl-9 pr-3 rounded-xl text-[13px]"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN WORKSPACE CONTAINER
+       ========================================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- =======================================================================
+         2. HERO & ACTION HEADER (STUDENT VIEW) / COMMAND BANNER (DSW ADMIN)
+         ======================================================================= -->
+    <section class="surface-card rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full surface-subtle font-mono text-[10.5px] font-semibold tracking-wider uppercase text-muted mb-2.5">
+            <span id="heroStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="heroBadgeText">JECRC CAMPUS HELPDESK · LIVE AI MATCHING</span>
+          </div>
+          <h1 id="heroTitle" class="font-display font-extrabold text-2xl sm:text-[28px] tracking-tight text-ink leading-tight">
+            Good morning, JECRCian
+          </h1>
+          <p id="heroSubtitle" class="mt-1.5 text-[14px] text-muted leading-relaxed">
+            AI-assisted Lost &amp; Found portal for JECRC University. Verified and managed by the Department of Student Welfare (DSW).
+          </p>
+        </div>
+
+        <!-- Student Action Cluster -->
+        <div id="studentHeroActions" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+          <button
+            id="reportLostBtn"
+            type="button"
+            class="h-10 px-4 rounded-xl bg-jecrc-600 hover:bg-jecrc-700 text-white font-semibold text-[13px] flex items-center justify-center gap-2 shadow-sm transition cursor-pointer active:scale-[0.99]"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Report Lost Item</span>
+          </button>
+          <button
+            id="reportFoundBtn"
+            type="button"
+            class="h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[13px] flex items-center justify-center gap-2 shadow-sm transition cursor-pointer active:scale-[0.99]"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Report Found Item</span>
+          </button>
+        </div>
+
+        <!-- DSW Admin Quick Banner Action -->
+        <div id="adminHeroActions" class="hidden flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            id="heroExportCsvBtn"
+            type="button"
+            class="h-10 px-4 rounded-xl surface-subtle hover:border-[var(--border-strong)] text-ink font-semibold text-[13px] flex items-center gap-2 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Export CSV</span>
+          </button>
+          <button
+            id="heroAddAdminBtn"
+            type="button"
+            class="h-10 px-4 rounded-xl bg-jecrc-600 hover:bg-jecrc-700 text-white font-semibold text-[13px] flex items-center gap-2 shadow-sm transition cursor-pointer"
+          >
+            <span>+ Log Desk Item</span>
+          </button>
         </div>
       </div>
 
-      <footer class="footer">
-        <small>&copy; <span id="year"></span> Back2You. All rights reserved.</small>
-      </footer>
+      <!-- Quick Track Ticket Strip -->
+      <div class="mt-5 pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <form id="trackTicketForm" class="flex items-center gap-2 flex-1 max-w-md">
+          <div class="relative flex-1">
+            <span class="font-mono text-[11px] font-semibold text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">#</span>
+            <input
+              id="trackTicketInput"
+              type="text"
+              placeholder="Track Ticket ID (e.g. B2Y-1001)"
+              class="ui-input w-full h-9 pl-7 pr-3 rounded-xl font-mono text-[12px]"
+            />
+          </div>
+          <button
+            type="submit"
+            class="h-9 px-3.5 rounded-xl surface-subtle hover:border-[var(--border-strong)] text-[12px] font-semibold text-ink transition cursor-pointer shrink-0"
+          >
+            Track Ticket
+          </button>
+        </form>
+
+        <div class="flex items-center gap-3 text-[12px] text-muted">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-indigo-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+            </svg>
+            <span>Client-side AI Semantic Matcher Active</span>
+          </span>
+        </div>
+      </div>
     </section>
+
+    <!-- 5 Clean KPI Stat Cards -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="surface-card rounded-2xl p-4">
+        <div class="text-[12px] font-medium text-muted">Total Reports</div>
+        <div id="kpiTotal" class="font-display font-extrabold text-2xl sm:text-[28px] text-ink mt-1 tabular-nums">0</div>
+        <div class="font-mono text-[10px] text-muted mt-1">ALL CAMPUS BLOCKS</div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-4">
+        <div class="text-[12px] font-medium text-muted flex items-center justify-between">
+          <span>Active Lost</span>
+          <span class="w-2 h-2 rounded-full bg-jecrc-600"></span>
+        </div>
+        <div id="kpiLost" class="font-display font-extrabold text-2xl sm:text-[28px] text-ink mt-1 tabular-nums">0</div>
+        <div class="font-mono text-[10px] text-jecrc-600 mt-1">SEEKING MATCH</div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-4">
+        <div class="text-[12px] font-medium text-muted flex items-center justify-between">
+          <span>Active Found</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        </div>
+        <div id="kpiFound" class="font-display font-extrabold text-2xl sm:text-[28px] text-ink mt-1 tabular-nums">0</div>
+        <div class="font-mono text-[10px] text-emerald-600 mt-1">AT DSW / LOGGED</div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-4 relative overflow-hidden">
+        <div class="text-[12px] font-medium text-indigo-600 dark:text-indigo-400 flex items-center justify-between">
+          <span>AI Matches Found</span>
+          <svg class="w-4 h-4 text-indigo-500" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+          </svg>
+        </div>
+        <div id="kpiMatches" class="font-display font-extrabold text-2xl sm:text-[28px] text-ink mt-1 tabular-nums">0</div>
+        <div class="font-mono text-[10px] text-indigo-500 mt-1">HIGH-CONFIDENCE PAIRS</div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-4 col-span-2 sm:col-span-1">
+        <div class="text-[12px] font-medium text-muted">Reunited Rate</div>
+        <div id="kpiReunited" class="font-display font-extrabold text-2xl sm:text-[28px] text-emerald-600 mt-1 tabular-nums">0%</div>
+        <div class="font-mono text-[10px] text-muted mt-1">VERIFIED HANDOVERS</div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. INTERACTIVE JECRC CAMPUS ZONE FILTER BAR
+         ======================================================================= -->
+    <section aria-label="JECRC Campus Zones">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-mono text-[10.5px] font-semibold tracking-[0.14em] uppercase text-muted">
+          JECRC Campus Zones
+        </span>
+        <button id="clearFiltersBtn" type="button" class="hidden font-mono text-[11px] font-semibold text-jecrc-600 hover:underline cursor-pointer">
+          Reset all filters
+        </button>
+      </div>
+      <div id="zoneChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. MAIN 2-COLUMN WORKSPACE
+         ======================================================================= -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT PRIMARY COLUMN: FEED & FILTERS (8 cols on lg) -->
+      <section class="lg:col-span-8 space-y-4">
+        <!-- Filter Bar -->
+        <div class="surface-card rounded-2xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <!-- Type Segmented Tabs -->
+          <div class="surface-subtle rounded-xl p-0.5 inline-flex items-center gap-0.5 self-start">
+            <button data-type="all" type="button" class="type-tab px-3 py-1.5 rounded-[10px] text-[12px] font-semibold transition cursor-pointer">All</button>
+            <button data-type="Lost" type="button" class="type-tab px-3 py-1.5 rounded-[10px] text-[12px] font-semibold transition cursor-pointer">Lost</button>
+            <button data-type="Found" type="button" class="type-tab px-3 py-1.5 rounded-[10px] text-[12px] font-semibold transition cursor-pointer">Found</button>
+          </div>
+
+          <!-- Dropdown Filters -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1 md:max-w-lg">
+            <select id="categoryFilter" aria-label="Filter by category" class="ui-input h-9 px-2.5 rounded-xl text-[12.5px] font-medium">
+              <option value="all">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="ID / Wallet / Cards">ID / Wallet / Cards</option>
+              <option value="Books & Notes">Books &amp; Notes</option>
+              <option value="Keys">Keys</option>
+              <option value="Bottles & Accessories">Bottles &amp; Accessories</option>
+              <option value="Bags">Bags</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <select id="statusFilter" aria-label="Filter by status" class="ui-input h-9 px-2.5 rounded-xl text-[12.5px] font-medium">
+              <option value="all">All Statuses</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Under Review">Under Review</option>
+              <option value="AI Matched">AI Matched</option>
+              <option value="Ready for Handover">Ready for Handover</option>
+              <option value="Reunited">Reunited</option>
+            </select>
+
+            <select id="sortFilter" aria-label="Sort reports" class="ui-input h-9 px-2.5 rounded-xl text-[12.5px] font-medium">
+              <option value="newest">Sort: Newest</option>
+              <option value="match">Sort: Highest AI Match</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Results Header -->
+        <div class="flex items-center justify-between px-1">
+          <div class="text-[13px] font-semibold text-ink">
+            <span id="feedHeading">Recent Campus Reports</span>
+            <span id="feedCountPill" class="ml-2 font-mono text-[11px] font-medium text-muted">(0)</span>
+          </div>
+          <span id="activeViewBadge" class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md surface-subtle text-muted">
+            STUDENT PORTAL
+          </span>
+        </div>
+
+        <!-- Report Cards List -->
+        <div id="reportsFeed" class="space-y-3.5">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR COLUMN (4 cols on lg) -->
+      <aside class="lg:col-span-4 space-y-4">
+
+        <!-- STUDENT SIDEBAR -->
+        <div id="studentSidebar" class="space-y-4">
+          <!-- AI Smart-Match Radar Card -->
+          <div class="surface-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg ai-badge flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+                  </svg>
+                </span>
+                <div>
+                  <h2 class="font-display font-bold text-[15px] text-ink leading-tight">AI Smart-Match Radar</h2>
+                  <p class="font-mono text-[10px] text-muted uppercase tracking-wider">AUTO-DETECTED PAIRS</p>
+                </div>
+              </div>
+              <span id="radarPairCount" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full ai-badge">0</span>
+            </div>
+
+            <div id="radarPairsList" class="space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- How Back2You Works (4-Step Timeline) -->
+          <div class="surface-card rounded-2xl p-5">
+            <h2 class="font-display font-bold text-[15px] text-ink mb-4">How Back2You Works</h2>
+            <ol class="space-y-3.5 relative before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-[var(--border-hairline)]">
+              <li class="relative pl-8">
+                <span class="absolute left-0 top-0.5 w-6 h-6 rounded-full bg-jecrc-600 text-white font-mono text-[11px] font-bold flex items-center justify-center">1</span>
+                <div class="text-[13px] font-semibold text-ink">Report &amp; Auto-Tag</div>
+                <p class="text-[12px] text-muted mt-0.5">Log lost or found items with JECRC block location and AI-assisted structuring.</p>
+              </li>
+              <li class="relative pl-8">
+                <span class="absolute left-0 top-0.5 w-6 h-6 rounded-full bg-indigo-600 text-white font-mono text-[11px] font-bold flex items-center justify-center">2</span>
+                <div class="text-[13px] font-semibold text-ink">AI Smart Matching</div>
+                <p class="text-[12px] text-muted mt-0.5">Our engine compares categories, campus proximity, and brand/color signals in real time.</p>
+              </li>
+              <li class="relative pl-8">
+                <span class="absolute left-0 top-0.5 w-6 h-6 rounded-full bg-amber-600 text-white font-mono text-[11px] font-bold flex items-center justify-center">3</span>
+                <div class="text-[13px] font-semibold text-ink">DSW Ownership Verification</div>
+                <p class="text-[12px] text-muted mt-0.5">Claimants submit secret identifying details &amp; JECRC Roll No for DSW validation.</p>
+              </li>
+              <li class="relative pl-8">
+                <span class="absolute left-0 top-0.5 w-6 h-6 rounded-full bg-emerald-600 text-white font-mono text-[11px] font-bold flex items-center justify-center">4</span>
+                <div class="text-[13px] font-semibold text-ink">Safe Campus Handover</div>
+                <p class="text-[12px] text-muted mt-0.5">Collect verified belongings securely from the DSW Helpdesk, Admin Block.</p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Privacy & Safety Shield Card -->
+          <div class="rounded-2xl p-5 border border-emerald-500/25 bg-emerald-500/[0.06]">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-[14px] text-ink">Privacy &amp; Safety Shield</h3>
+                <p class="text-[12px] text-ink-2 mt-1 leading-relaxed">
+                  Student phone numbers and personal emails are <strong>never displayed publicly</strong>. All ownership claims are verified exclusively by the JECRC Department of Student Welfare (DSW) using official Roll Numbers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DSW ADMIN SIDEBAR -->
+        <div id="adminSidebar" class="hidden space-y-4">
+          <!-- DSW Command Actions -->
+          <div class="surface-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-[15px] text-ink">DSW Command Actions</h2>
+              <span class="font-mono text-[9.5px] font-semibold px-2 py-0.5 rounded bg-jecrc-600/10 text-jecrc-600">ADMIN</span>
+            </div>
+            <div class="grid gap-2">
+              <button id="cmdMarkUnderReview" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl surface-subtle hover:border-[var(--border-strong)] text-[12.5px] font-semibold text-ink flex items-center justify-between transition cursor-pointer">
+                <span>Mark All Submitted → Under Review</span>
+                <span class="font-mono text-[11px] text-amber-600">→</span>
+              </button>
+              <button id="cmdFilterMatches" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl surface-subtle hover:border-[var(--border-strong)] text-[12.5px] font-semibold text-ink flex items-center justify-between transition cursor-pointer">
+                <span>Filter AI Matched Pairs</span>
+                <span class="font-mono text-[11px] text-indigo-500">✨</span>
+              </button>
+              <button id="cmdViewPendingClaims" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl surface-subtle hover:border-[var(--border-strong)] text-[12.5px] font-semibold text-ink flex items-center justify-between transition cursor-pointer">
+                <span>View Items with Pending Claims</span>
+                <span id="cmdPendingClaimsCount" class="font-mono text-[11px] font-bold text-jecrc-600">0</span>
+              </button>
+              <button id="cmdExportCsv" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[12.5px] font-semibold flex items-center justify-center gap-2 transition cursor-pointer mt-1">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Export All Data (CSV)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pending Verification Claims Queue -->
+          <div class="surface-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="font-display font-bold text-[15px] text-ink">Pending Verification Claims</h2>
+                <p class="font-mono text-[10px] text-muted uppercase tracking-wider">OWNERSHIP REVIEW QUEUE</p>
+              </div>
+              <span id="claimsQueueCount" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-jecrc-600/10 text-jecrc-600">0</span>
+            </div>
+            <div id="claimsQueueList" class="space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Campus Hotspot Breakdown -->
+          <div class="surface-card rounded-2xl p-5">
+            <h2 class="font-display font-bold text-[15px] text-ink mb-1">Campus Hotspot Breakdown</h2>
+            <p class="text-[12px] text-muted mb-4">Report distribution across JECRC University blocks.</p>
+            <div id="hotspotBars" class="space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
 
-  <script src="./script.js"></script>
+  <!-- =========================================================================
+       ACADEMIC PROJECT FOOTER (DDAL ASSIGNMENT 5 CREDITS)
+       ========================================================================= -->
+  <footer class="mt-10 border-t border-hairline surface-card">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[12px] text-muted">
+      <div>
+        <div class="font-semibold text-ink flex items-center gap-2">
+          <span>Back2You — JECRC University, Jaipur</span>
+          <span class="font-mono text-[10px] px-1.5 py-0.5 rounded surface-subtle text-muted">DDAL Assignment 5</span>
+        </div>
+        <p class="mt-1">
+          Managed by the Department of Student Welfare (DSW) &amp; Campus Helpdesk · B.Tech CSE Prototype
+        </p>
+      </div>
+      <div class="text-left md:text-right">
+        <div class="text-ink-2 font-medium">
+          Led by <strong class="text-ink">Bhawana</strong> <span class="font-mono text-[11px] text-muted">(26BCON2067)</span>
+        </div>
+        <div class="mt-0.5 text-[11.5px]">
+          Team: Madhukar Raj <span class="font-mono text-[10.5px]">(26BCON2022)</span> · Rajeev Sasmal <span class="font-mono text-[10.5px]">(26BCON2786)</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODAL 1: REPORT LOST / FOUND ITEM (WITH AI SMART-FILL / POLISH)
+       ========================================================================= -->
+  <div id="reportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(5px);">
+    <div class="modal-panel surface-card rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-hairline">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-jecrc-600 font-semibold">JECRC DSW Helpdesk</span>
+          <h3 id="reportModalTitle" class="font-display font-bold text-xl text-ink">Report a Lost Item</h3>
+        </div>
+        <button id="closeReportModal" type="button" class="w-8 h-8 rounded-lg surface-subtle text-muted hover:text-ink flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <form id="reportForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="fType" class="block text-[12px] font-semibold text-ink-2 mb-1">Report Type *</label>
+            <select id="fType" required class="ui-input w-full h-10 px-3 rounded-xl text-[13px]">
+              <option value="Lost">Lost Item</option>
+              <option value="Found">Found Item</option>
+            </select>
+          </div>
+          <div>
+            <label for="fDate" class="block text-[12px] font-semibold text-ink-2 mb-1">Date *</label>
+            <input id="fDate" type="date" required class="ui-input w-full h-10 px-3 rounded-xl text-[13px]" />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="fTitle" class="block text-[12px] font-semibold text-ink-2">Item Title *</label>
+            <button
+              id="aiPolishBtn"
+              type="button"
+              class="ai-badge px-2.5 py-0.5 rounded-full text-[11px] font-semibold flex items-center gap-1 hover:opacity-90 transition cursor-pointer"
+            >
+              <span>✨ AI Smart-Fill / Polish</span>
+            </button>
+          </div>
+          <input id="fTitle" type="text" required placeholder="e.g. Black Casio fx-991EX Scientific Calculator" class="ui-input w-full h-10 px-3 rounded-xl text-[13px]" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="fCategory" class="block text-[12px] font-semibold text-ink-2 mb-1">Category *</label>
+            <select id="fCategory" required class="ui-input w-full h-10 px-3 rounded-xl text-[13px]">
+              <option value="Electronics">Electronics</option>
+              <option value="ID / Wallet / Cards">ID / Wallet / Cards</option>
+              <option value="Books & Notes">Books &amp; Notes</option>
+              <option value="Keys">Keys</option>
+              <option value="Bottles & Accessories">Bottles &amp; Accessories</option>
+              <option value="Bags">Bags</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="fZone" class="block text-[12px] font-semibold text-ink-2 mb-1">JECRC Campus Block *</label>
+            <select id="fZone" required class="ui-input w-full h-10 px-3 rounded-xl text-[13px]">
+              <option value="Central Library">Central Library</option>
+              <option value="Engineering Block">Engineering Block</option>
+              <option value="Science Block">Science Block</option>
+              <option value="Nescafé / Food Court">Nescafé / Food Court</option>
+              <option value="Auditorium">Auditorium</option>
+              <option value="Admin Block">Admin Block</option>
+              <option value="Hostels (BH/GH)">Hostels (BH/GH)</option>
+              <option value="Sports Complex">Sports Complex</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="fRoom" class="block text-[12px] font-semibold text-ink-2 mb-1">Specific Room / Floor / Landmark (optional)</label>
+          <input id="fRoom" type="text" placeholder="e.g. 2nd Floor Reading Hall, Desk 14" class="ui-input w-full h-10 px-3 rounded-xl text-[13px]" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="fReporter" class="block text-[12px] font-semibold text-ink-2 mb-1">Your Name *</label>
+            <input id="fReporter" type="text" required placeholder="e.g. Bhawana" class="ui-input w-full h-10 px-3 rounded-xl text-[13px]" />
+          </div>
+          <div>
+            <label for="fRoll" class="block text-[12px] font-semibold text-ink-2 mb-1">JECRC Roll Number *</label>
+            <input id="fRoll" type="text" required placeholder="e.g. 26BCON2067" class="ui-input w-full h-10 px-3 rounded-xl font-mono text-[13px] uppercase" />
+          </div>
+        </div>
+
+        <div>
+          <label for="fDesc" class="block text-[12px] font-semibold text-ink-2 mb-1">Detailed Description *</label>
+          <textarea id="fDesc" rows="3" required placeholder="Color, brand, stickers, scratches, or unique identifying features..." class="ui-input w-full p-3 rounded-xl text-[13px] resize-y"></textarea>
+        </div>
+
+        <!-- Real Image Upload with Preview -->
+        <div>
+          <label class="block text-[12px] font-semibold text-ink-2 mb-1">Item Photo (optional)</label>
+          <div class="flex items-center gap-3">
+            <label for="fPhoto" class="h-10 px-3.5 rounded-xl surface-subtle hover:border-[var(--border-strong)] text-[12.5px] font-semibold text-ink flex items-center gap-2 cursor-pointer transition">
+              <svg class="w-4 h-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span>Upload Photo</span>
+            </label>
+            <input id="fPhoto" type="file" accept="image/*" class="hidden" />
+            <div id="photoPreviewWrap" class="hidden items-center gap-2">
+              <img id="photoPreviewImg" src="" alt="Preview" class="w-10 h-10 rounded-lg object-cover border border-hairline" />
+              <button id="removePhotoBtn" type="button" class="text-[11.5px] font-semibold text-jecrc-600 hover:underline cursor-pointer">Remove</button>
+            </div>
+            <span id="photoHint" class="text-[11.5px] text-muted">PNG/JPG preview saved locally</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl p-3 surface-subtle text-[11.5px] text-muted leading-relaxed">
+          <strong class="text-ink">Privacy Note:</strong> Do not enter phone numbers, passwords, or PINs. Your Roll Number is masked publicly and used only by DSW for verification.
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="cancelReportBtn" type="button" class="h-10 px-4 rounded-xl surface-subtle text-[13px] font-semibold text-ink-2 hover:text-ink cursor-pointer">Cancel</button>
+          <button type="submit" class="h-10 px-5 rounded-xl bg-jecrc-600 hover:bg-jecrc-700 text-white text-[13px] font-semibold shadow-sm cursor-pointer">
+            Submit Report &amp; Run AI Match
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: AI MATCH COMPARISON MODAL
+       ========================================================================= -->
+  <div id="matchModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(5px);">
+    <div class="modal-panel surface-card rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-hairline">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl ai-badge flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+            </svg>
+          </span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-display font-bold text-lg text-ink">AI Smart-Match Analysis</h3>
+              <span id="matchModalScore" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full ai-badge">92% Match</span>
+            </div>
+            <p class="text-[12px] text-muted">Automated Lost ↔ Found semantic &amp; campus proximity comparison</p>
+          </div>
+        </div>
+        <button id="closeMatchModal" type="button" class="w-8 h-8 rounded-lg surface-subtle text-muted hover:text-ink flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <!-- Side-by-Side Comparison -->
+      <div id="matchComparisonGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Matched AI Signals -->
+      <div class="surface-subtle rounded-xl p-4 mb-5">
+        <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted mb-2.5">Matched AI Signals</div>
+        <div id="matchSignalsList" class="space-y-2 text-[12.5px]">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div id="matchModalFooter" class="flex flex-wrap items-center justify-end gap-2.5">
+        <!-- Action buttons injected by role -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: PRIVACY-FIRST OWNERSHIP CLAIM MODAL
+       ========================================================================= -->
+  <div id="claimModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(5px);">
+    <div class="modal-panel surface-card rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-hairline">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-emerald-600 font-semibold">Privacy-First Verification</span>
+          <h3 class="font-display font-bold text-lg text-ink">Claim Found Item</h3>
+        </div>
+        <button id="closeClaimModal" type="button" class="w-8 h-8 rounded-lg surface-subtle text-muted hover:text-ink flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div id="claimItemSummary" class="surface-subtle rounded-xl p-3 mb-4 text-[12.5px]">
+        <!-- Populated dynamically -->
+      </div>
+
+      <form id="claimForm" class="space-y-3.5">
+        <input type="hidden" id="claimItemId" />
+        <div>
+          <label for="cName" class="block text-[12px] font-semibold text-ink-2 mb-1">Your Full Name *</label>
+          <input id="cName" type="text" required placeholder="e.g. Madhukar Raj" class="ui-input w-full h-10 px-3 rounded-xl text-[13px]" />
+        </div>
+        <div>
+          <label for="cRoll" class="block text-[12px] font-semibold text-ink-2 mb-1">JECRC Roll Number *</label>
+          <input id="cRoll" type="text" required placeholder="e.g. 26BCON2022" class="ui-input w-full h-10 px-3 rounded-xl font-mono text-[13px] uppercase" />
+        </div>
+        <div>
+          <label for="cProof" class="block text-[12px] font-semibold text-ink-2 mb-1">Secret Identifying Proof *</label>
+          <textarea id="cProof" rows="3" required placeholder="Describe hidden marks, wallpaper, contents inside, or exact purchase detail only the owner knows..." class="ui-input w-full p-3 rounded-xl text-[13px]"></textarea>
+        </div>
+
+        <p class="text-[11.5px] text-muted leading-relaxed">
+          Your claim is sent privately to the <strong>DSW Department</strong>. Once approved, your item status updates to <em>Ready for Handover</em>.
+        </p>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="cancelClaimBtn" type="button" class="h-10 px-4 rounded-xl surface-subtle text-[13px] font-semibold text-ink-2 cursor-pointer">Cancel</button>
+          <button type="submit" class="h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-semibold cursor-pointer">
+            Submit Claim to DSW
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 4: PROJECT INFO & DDAL ASSIGNMENT 5 TEAM CREDITS
+       ========================================================================= -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(5px);">
+    <div class="modal-panel surface-card rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-hairline">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-jecrc-600 font-semibold">Digital Data &amp; AI Literacy (DDAL)</span>
+          <h3 class="font-display font-bold text-xl text-ink">Back2You — Assignment 5</h3>
+        </div>
+        <button id="closeInfoModal" type="button" class="w-8 h-8 rounded-lg surface-subtle text-muted hover:text-ink flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-4 text-[13px] text-ink-2">
+        <p class="leading-relaxed">
+          <strong>Back2You</strong> is a smart, privacy-first Lost &amp; Found web portal engineered for <strong>JECRC University, Jaipur</strong>, designed to eliminate chaotic WhatsApp broadcasts and centralize verified handovers under the <strong>Department of Student Welfare (DSW)</strong>.
+        </p>
+
+        <!-- Team Roster -->
+        <div class="surface-subtle rounded-xl p-4 space-y-2.5">
+          <div class="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted">Project Team · B.Tech CSE (JECRC University)</div>
+
+          <div class="flex items-center justify-between py-1.5 border-b border-hairline">
+            <div>
+              <div class="font-semibold text-ink flex items-center gap-2">
+                <span>Bhawana</span>
+                <span class="font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-jecrc-600/15 text-jecrc-600">TEAM LEADER</span>
+              </div>
+              <div class="text-[11.5px] text-muted">Project Architecture, UX &amp; AI Matching Strategy</div>
+            </div>
+            <span class="font-mono text-[12px] font-semibold text-ink">26BCON2067</span>
+          </div>
+
+          <div class="flex items-center justify-between py-1.5 border-b border-hairline">
+            <div>
+              <div class="font-semibold text-ink">Madhukar Raj</div>
+              <div class="text-[11.5px] text-muted">Campus Data Modeling &amp; DSW Verification Workflow</div>
+            </div>
+            <span class="font-mono text-[12px] font-semibold text-ink">26BCON2022</span>
+          </div>
+
+          <div class="flex items-center justify-between py-1">
+            <div>
+              <div class="font-semibold text-ink">Rajeev Sasmal</div>
+              <div class="text-[11.5px] text-muted">Frontend Engineering, Analytics &amp; CSV Reporting</div>
+            </div>
+            <span class="font-mono text-[12px] font-semibold text-ink">26BCON2786</span>
+          </div>
+        </div>
+
+        <!-- Architecture Highlights -->
+        <div class="grid grid-cols-2 gap-2.5 text-[12px]">
+          <div class="surface-subtle rounded-xl p-3">
+            <div class="font-semibold text-ink mb-0.5">✨ AI Smart-Match</div>
+            <div class="text-muted">Weighted scoring across category, campus block &amp; keyword synonyms.</div>
+          </div>
+          <div class="surface-subtle rounded-xl p-3">
+            <div class="font-semibold text-ink mb-0.5">🔒 Privacy-First</div>
+            <div class="text-muted">Zero public contact exposure; Roll-Number verified via DSW.</div>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button id="doneInfoBtn" type="button" class="h-9 px-4 rounded-xl bg-jecrc-600 hover:bg-jecrc-700 text-white text-[12.5px] font-semibold cursor-pointer">
+            Close Overview
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE-IN TOAST NOTIFICATION CONTAINER (NO BROWSER alert())
+       ========================================================================= -->
+  <div id="toastStack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2.5rem)] pointer-events-none"></div>
+
+  <!-- =========================================================================
+       APPLICATION ENGINE (SELF-CONTAINED VANILLA JS)
+       ========================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. CONSTANTS, ZONES & REALISTIC JECRC UNIVERSITY SEED DATA
+         ----------------------------------------------------------------------- */
+      const STORAGE_KEY = 'back2you_jecrc_v2';
+      const THEME_KEY   = 'back2you_jecrc_theme_v2';
+
+      const CAMPUS_ZONES = [
+        'All Campus',
+        'Central Library',
+        'Engineering Block',
+        'Science Block',
+        'Nescafé / Food Court',
+        'Auditorium',
+        'Admin Block',
+        'Hostels (BH/GH)',
+        'Sports Complex',
+      ];
+
+      const STATUS_LIST = [
+        'Submitted',
+        'Under Review',
+        'AI Matched',
+        'Ready for Handover',
+        'Reunited',
+      ];
+
+      function daysAgo(n) {
+        const d = new Date();
+        d.setDate(d.getDate() - n);
+        return d.toISOString().slice(0, 10);
+      }
+
+      const SEED_REPORTS = [
+        {
+          id: 'B2Y-1001',
+          type: 'Lost',
+          title: 'Casio fx-991EX Scientific Calculator',
+          category: 'Electronics',
+          zone: 'Engineering Block',
+          room: 'Computer Lab 3, 2nd Floor',
+          date: daysAgo(0),
+          reporter: 'Aarav Sharma',
+          rollNo: '26BCON1044',
+          desc: 'Matte black Casio fx-991EX ClassWiz scientific calculator. Has a faint diagonal scratch on the back cover near the battery lid.',
+          status: 'AI Matched',
+          photo: '',
+          createdAt: Date.now() - 1000 * 60 * 35,
+          claims: [],
+        },
+        {
+          id: 'B2Y-1002',
+          type: 'Found',
+          title: 'Black Casio Scientific Calculator',
+          category: 'Electronics',
+          zone: 'Engineering Block',
+          room: 'Corridor near Lab 3',
+          date: daysAgo(0),
+          reporter: 'Priya Verma',
+          rollNo: '26BCON1892',
+          desc: 'Found a black Casio fx-991EX scientific calculator on the corridor bench right outside Lab 3 after the morning session. Deposited at DSW.',
+          status: 'AI Matched',
+          photo: '',
+          createdAt: Date.now() - 1000 * 60 * 20,
+          claims: [],
+        },
+        {
+          id: 'B2Y-1003',
+          type: 'Lost',
+          title: 'Matte Black Milton Thermosteel Bottle',
+          category: 'Bottles & Accessories',
+          zone: 'Central Library',
+          room: '2nd Floor Reading Hall',
+          date: daysAgo(0),
+          reporter: 'Rohan Mehta',
+          rollNo: '26BCON2115',
+          desc: '1L matte black Milton Thermosteel insulated water bottle with a brushed silver steel lid. Left near the window desks.',
+          status: 'AI Matched',
+          photo: '',
+          createdAt: Date.now() - 1000 * 60 * 95,
+          claims: [],
+        },
+        {
+          id: 'B2Y-1004',
+          type: 'Found',
+          title: 'Black Insulated Water Bottle',
+          category: 'Bottles & Accessories',
+          zone: 'Central Library',
+          room: 'Desk 14, Reading Hall',
+          date: daysAgo(0),
+          reporter: 'Ananya Gupta',
+          rollNo: '26BCON1630',
+          desc: 'Found a black Milton insulated water bottle with a silver steel cap at Desk 14 in the Central Library.',
+          status: 'AI Matched',
+          photo: '',
+          createdAt: Date.now() - 1000 * 60 * 70,
+          claims: [],
+        },
+        {
+          id: 'B2Y-1005',
+          type: 'Found',
+          title: 'Apple AirPods Pro Charging Case',
+          category: 'Electronics',
+          zone: 'Nescafé / Food Court',
+          room: 'Outdoor Seating Table 4',
+          date: daysAgo(1),
+          reporter: 'Kabir Jain',
+          rollNo: '26BCON1408',
+          desc: 'White Apple AirPods Pro 2nd Gen charging case (with right earbud inside) inside a translucent silicone cover. Handed to DSW.',
+          status: 'Under Review',
+          photo: '',
+          createdAt: Date.now() - 1000 * 60 * 360,
+          claims: [
+            {
+              claimId: 'CLM-901',
+              name: 'Siddharth Agarwal',
+              rollNo: '26BCON2310',
+              proof: 'Has a tiny blue ink dot near the charging port and the paired device name starts with "Sid-AirPods".',
+              status: 'Pending',
+              submittedAt: daysAgo(0),
+            },
+          ],
+        },
+        {
+          id: 'B2Y-1006',
+          type: 'Found',
+          title: 'JECRC Student ID Card — B.Tech CSE',
+          category: 'ID / Wallet / Cards',
+          zone: 'Admin Block',
+          room: 'Ground Floor Fee Counter',
+          date: daysAgo(1),
+          reporter: 'DSW Helpdesk Staff',
+          rollNo: 'DSW-DESK-01',
+          desc: 'Official JECRC University B.Tech CSE lanyard & student ID card found near the Admin Block counter. Name masked for student privacy.',
+          status: 'Ready for Handover',
+          photo: '',
+          createdAt: Date.now() - 1000 * 60 * 620,
+          claims: [],
+        },
+        {
+          id: 'B2Y-1007',
+          type: 'Lost',
+          title: 'Lenovo 65W USB-C Laptop Charger',
+          category: 'Electronics',
+          zone: 'Science Block',
+          room: 'Room 204',
+          date: daysAgo(1),
+          reporter: 'Neha Choudhary',
+          rollNo: '26BCON2490',
+          desc: 'Black Lenovo 65W Type-C power adapter with a red velcro cable tie wrapped around the cord.',
+          status: 'Submitted',
+          photo: '',
+          createdAt: Date.now() - 1000 * 60 * 800,
+          claims: [],
+        },
+        {
+          id: 'B2Y-1008',
+          type: 'Found',
+          title: 'Spiral DSA & Python Lab Manual',
+          category: 'Books & Notes',
+          zone: 'Auditorium',
+          room: 'Row F, Seat 12',
+          date: daysAgo(2),
+          reporter: 'Devansh Pareek',
+          rollNo: '26BCON1955',
+          desc: 'Spiral-bound Data Structures & Python Lab Manual with sticky notes on Graph Algorithms. Successfully verified and returned to owner.',
+          status: 'Reunited',
+          photo: '',
+          createdAt: Date.now() - 1000 * 60 * 1800,
+          claims: [],
+        },
+      ];
+
+      /* -----------------------------------------------------------------------
+         2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+         ----------------------------------------------------------------------- */
+      function loadReports() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (_) {}
+        return JSON.parse(JSON.stringify(SEED_REPORTS));
+      }
+
+      const state = {
+        reports: loadReports(),
+        role: 'student',       // 'student' | 'admin'
+        theme: localStorage.getItem(THEME_KEY) || 'light',
+        search: '',
+        zone: 'All Campus',
+        type: 'all',           // 'all' | 'Lost' | 'Found'
+        category: 'all',
+        status: 'all',
+        sort: 'newest',        // 'newest' | 'match'
+        onlyPendingClaims: false,
+        pendingDeleteId: null,
+        uploadedPhotoDataUrl: '',
+        aiMatches: new Map(),  // itemId -> { pairId, score, signals }
+        aiPairs: [],           // [{ lost, found, score, signals }]
+      };
+
+      function saveReports() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.reports));
+        } catch (_) {
+          showToast('Storage limit reached — saved without photo attachment.', 'amber');
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         3. CLIENT-SIDE AI SMART-MATCHING ENGINE
+         ----------------------------------------------------------------------- */
+      const STOPWORDS = new Set([
+        'the', 'and', 'for', 'with', 'near', 'from', 'that', 'this', 'have', 'has',
+        'found', 'lost', 'item', 'left', 'floor', 'desk', 'hall', 'after', 'right',
+        'outside', 'inside', 'very', 'some', 'block', 'room', 'jecrc', 'campus', 'dsw',
+      ]);
+
+      const SYNONYM_MAP = {
+        thermosteel: 'insulated',
+        flask: 'bottle',
+        lid: 'cap',
+        steel: 'silver',
+        classwiz: 'scientific',
+        calc: 'calculator',
+        airpod: 'airpods',
+        earbuds: 'airpods',
+        adapter: 'charger',
+        typec: 'usbc',
+        'usb-c': 'usbc',
+        manual: 'notebook',
+        notes: 'notebook',
+        card: 'id',
+      };
+
+      const BRAND_TOKENS = new Set([
+        'casio', 'fx-991ex', 'milton', 'apple', 'airpods', 'lenovo', 'dell', 'hp',
+        'samsung', 'sony', 'boat', 'cello', 'nike', 'adidas', 'wildcraft', 'skybags',
+      ]);
+
+      function tokenize(text) {
+        return String(text || '')
+          .toLowerCase()
+          .replace(/[^a-z0-9\-\s]/g, ' ')
+          .split(/\s+/)
+          .filter(w => w.length >= 2 && !STOPWORDS.has(w))
+          .map(w => SYNONYM_MAP[w] || w);
+      }
+
+      function computePairMatch(lost, found) {
+        let score = 0;
+        const signals = [];
+
+        // 1. Category Match (35 pts)
+        if (lost.category === found.category) {
+          score += 35;
+          signals.push({
+            label: 'Exact Category Match',
+            matched: true,
+            detail: `${lost.category} (+35%)`,
+          });
+        } else {
+          signals.push({
+            label: 'Category Mismatch',
+            matched: false,
+            detail: `${lost.category} vs ${found.category}`,
+          });
+        }
+
+        // 2. JECRC Campus Zone Proximity (25 pts)
+        if (lost.zone === found.zone) {
+          score += 25;
+          signals.push({
+            label: 'Same JECRC Campus Block',
+            matched: true,
+            detail: `${lost.zone} (+25%)`,
+          });
+        } else {
+          signals.push({
+            label: 'Different Campus Block',
+            matched: false,
+            detail: `${lost.zone} ↔ ${found.zone}`,
+          });
+        }
+
+        // 3. Semantic Keyword, Model & Brand Overlap (up to 40 pts)
+        const lostTokens = new Set(tokenize(`${lost.title} ${lost.desc} ${lost.room}`));
+        const foundTokens = new Set(tokenize(`${found.title} ${found.desc} ${found.room}`));
+        const shared = [];
+        let brandHit = false;
+
+        lostTokens.forEach((tok) => {
+          if (foundTokens.has(tok)) {
+            shared.push(tok);
+            if (BRAND_TOKENS.has(tok)) brandHit = true;
+          }
+        });
+
+        const unionSize = new Set([...lostTokens, ...foundTokens]).size || 1;
+        const overlapRatio = shared.length / Math.min(lostTokens.size || 1, foundTokens.size || 1);
+        let kwScore = Math.round(Math.min(34, overlapRatio * 48 + (shared.length / unionSize) * 18));
+        if (brandHit) kwScore = Math.min(40, kwScore + 8);
+        score += kwScore;
+
+        if (shared.length > 0) {
+          signals.push({
+            label: brandHit ? 'Brand & Keyword Overlap' : 'Keyword Overlap',
+            matched: true,
+            detail: `${shared.slice(0, 6).join(', ')} (+${kwScore}%)`,
+          });
+        } else {
+          signals.push({
+            label: 'Keyword Overlap',
+            matched: false,
+            detail: 'No shared descriptive terms',
+          });
+        }
+
+        return {
+          score: Math.min(98, score),
+          signals,
+        };
+      }
+
+      function runAiMatchingEngine() {
+        state.aiMatches.clear();
+        state.aiPairs = [];
+
+        const activeLost = state.reports.filter(r => r.type === 'Lost' && r.status !== 'Reunited');
+        const activeFound = state.reports.filter(r => r.type === 'Found' && r.status !== 'Reunited');
+
+        const candidatePairs = [];
+        activeLost.forEach((lost) => {
+          activeFound.forEach((found) => {
+            const res = computePairMatch(lost, found);
+            if (res.score >= 58) {
+              candidatePairs.push({ lost, found, score: res.score, signals: res.signals });
+            }
+          });
+        });
+
+        candidatePairs.sort((a, b) => b.score - a.score);
+
+        // Greedy best unique pairing for Radar, while mapping each item to its highest match
+        const usedLost = new Set();
+        const usedFound = new Set();
+
+        candidatePairs.forEach((pair) => {
+          if (!state.aiMatches.has(pair.lost.id)) {
+            state.aiMatches.set(pair.lost.id, { pairId: pair.found.id, score: pair.score, signals: pair.signals });
+          }
+          if (!state.aiMatches.has(pair.found.id)) {
+            state.aiMatches.set(pair.found.id, { pairId: pair.lost.id, score: pair.score, signals: pair.signals });
+          }
+          if (!usedLost.has(pair.lost.id) && !usedFound.has(pair.found.id)) {
+            usedLost.add(pair.lost.id);
+            usedFound.add(pair.found.id);
+            state.aiPairs.push(pair);
+          }
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         4. DOM REFERENCES & HELPERS
+         ----------------------------------------------------------------------- */
+      const $ = (id) => document.getElementById(id);
+
+      function esc(str) {
+        return String(str ?? '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+        }[c]));
+      }
+
+      function maskRoll(roll) {
+        const s = String(roll || '').toUpperCase().trim();
+        if (s.length <= 4) return s;
+        return s.slice(0, 6) + '••' + s.slice(-2);
+      }
+
+      function showToast(message, tone = 'default') {
+        const stack = $('toastStack');
+        const toast = document.createElement('div');
+        const dotColor =
+          tone === 'emerald' ? 'bg-emerald-500' :
+          tone === 'indigo'  ? 'bg-indigo-500' :
+          tone === 'amber'   ? 'bg-amber-500' :
+          'bg-jecrc-600';
+
+        toast.className = 'pointer-events-auto surface-card rounded-xl px-4 py-3 text-[12.5px] font-medium text-ink flex items-start gap-2.5 shadow-lg transition-all duration-200 translate-y-2 opacity-0';
+        toast.innerHTML = `
+          <span class="w-2 h-2 rounded-full ${dotColor} mt-1.5 shrink-0"></span>
+          <span class="leading-snug flex-1">${esc(message)}</span>
+        `;
+        stack.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => toast.remove(), 220);
+        }, 3400);
+      }
+
+      function getCategorySvg(cat) {
+        const icons = {
+          'Electronics': '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+          'ID / Wallet / Cards': '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+          'Books & Notes': '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+          'Keys': '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>',
+          'Bottles & Accessories': '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3z"/><line x1="7" y1="13" x2="17" y2="13"/></svg>',
+          'Bags': '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+        };
+        return icons[cat] || '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>';
+      }
+
+      function getStatusBadgeClasses(status) {
+        switch (status) {
+          case 'Reunited':
+            return 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30';
+          case 'Ready for Handover':
+            return 'bg-emerald-500/10 text-emerald-600 border-emerald-500/25';
+          case 'AI Matched':
+            return 'ai-badge';
+          case 'Under Review':
+            return 'bg-amber-500/12 text-amber-600 border-amber-500/30';
+          default:
+            return 'surface-subtle text-muted';
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         5. THEME & ROLE RENDERING
+         ----------------------------------------------------------------------- */
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        localStorage.setItem(THEME_KEY, state.theme);
+        $('sunIcon').classList.toggle('hidden', state.theme !== 'dark');
+        $('moonIcon').classList.toggle('hidden', state.theme === 'dark');
+      }
+
+      function updateGreetingAndRoleUI() {
+        const hour = new Date().getHours();
+        const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+        const isAdmin = state.role === 'admin';
+
+        // Role Switcher Pill Styling
+        $('roleStudentBtn').className = `px-2.5 sm:px-3 py-1.5 rounded-[10px] text-[12px] font-semibold transition cursor-pointer ${
+          !isAdmin ? 'surface-card text-ink shadow-sm' : 'text-muted hover:text-ink'
+        }`;
+        $('roleAdminBtn').className = `px-2.5 sm:px-3 py-1.5 rounded-[10px] text-[12px] font-semibold transition cursor-pointer flex items-center gap-1.5 ${
+          isAdmin ? 'bg-jecrc-600 text-white shadow-sm' : 'text-muted hover:text-ink'
+        }`;
+        $('roleStudentBtn').setAttribute('aria-selected', String(!isAdmin));
+        $('roleAdminBtn').setAttribute('aria-selected', String(isAdmin));
+
+        // Hero Banner Content
+        if (isAdmin) {
+          $('heroBadgeText').textContent = 'DSW COMMAND CONSOLE · JECRC UNIVERSITY';
+          $('heroStatusDot').className = 'w-2 h-2 rounded-full bg-jecrc-600';
+          $('heroTitle').textContent = 'DSW Verification & Handover Desk';
+          $('heroSubtitle').textContent = 'Review incoming campus reports, approve student ownership claims, confirm AI-matched pairs, and export official university logs.';
+          $('studentHeroActions').classList.add('hidden');
+          $('adminHeroActions').classList.remove('hidden');
+          $('adminHeroActions').classList.add('flex');
+          $('studentSidebar').classList.add('hidden');
+          $('adminSidebar').classList.remove('hidden');
+          $('feedHeading').textContent = 'All Campus Reports (Admin Management)';
+          $('activeViewBadge').textContent = 'DSW ADMIN MODE';
+        } else {
+          $('heroBadgeText').textContent = 'JECRC CAMPUS HELPDESK · LIVE AI MATCHING';
+          $('heroStatusDot').className = 'w-2 h-2 rounded-full bg-emerald-500';
+          $('heroTitle').textContent = `${greet}, JECRCian`;
+          $('heroSubtitle').textContent = 'AI-assisted Lost & Found portal for JECRC University. Verified and managed by the Department of Student Welfare (DSW).';
+          $('studentHeroActions').classList.remove('hidden');
+          $('adminHeroActions').classList.add('hidden');
+          $('adminHeroActions').classList.remove('flex');
+          $('studentSidebar').classList.remove('hidden');
+          $('adminSidebar').classList.add('hidden');
+          $('feedHeading').textContent = 'Recent Campus Reports';
+          $('activeViewBadge').textContent = 'STUDENT PORTAL';
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         6. MAIN RENDER PIPELINE
+         ----------------------------------------------------------------------- */
+      function renderAll() {
+        runAiMatchingEngine();
+        updateGreetingAndRoleUI();
+        renderKPIs();
+        renderZoneChips();
+        renderFilterControls();
+        renderFeed();
+        renderStudentRadar();
+        renderAdminSidebar();
+      }
+
+      function renderKPIs() {
+        const total = state.reports.length;
+        const activeLost = state.reports.filter(r => r.type === 'Lost' && r.status !== 'Reunited').length;
+        const activeFound = state.reports.filter(r => r.type === 'Found' && r.status !== 'Reunited').length;
+        const reunited = state.reports.filter(r => r.status === 'Reunited').length;
+        const rate = total ? Math.round((reunited / total) * 100) : 0;
+
+        $('kpiTotal').textContent = total;
+        $('kpiLost').textContent = activeLost;
+        $('kpiFound').textContent = activeFound;
+        $('kpiMatches').textContent = state.aiPairs.length;
+        $('kpiReunited').textContent = `${rate}%`;
+
+        // Pending claim dot indicator on DSW Admin tab
+        const pendingClaims = state.reports.reduce((acc, r) => acc + (r.claims || []).filter(c => c.status === 'Pending').length, 0);
+        $('navClaimDot').classList.toggle('hidden', pendingClaims === 0 || state.role === 'admin');
+      }
+
+      function renderZoneChips() {
+        const counts = { 'All Campus': state.reports.length };
+        state.reports.forEach((r) => {
+          counts[r.zone] = (counts[r.zone] || 0) + 1;
+        });
+
+        $('zoneChips').innerHTML = CAMPUS_ZONES.map((zone) => {
+          const active = state.zone === zone;
+          const cnt = counts[zone] || 0;
+          return `
+            <button
+              type="button"
+              data-zone="${esc(zone)}"
+              class="zone-chip shrink-0 h-8 px-3 rounded-full text-[12px] font-medium flex items-center gap-1.5 transition cursor-pointer border ${
+                active
+                  ? 'bg-jecrc-600 text-white border-jecrc-600 shadow-sm'
+                  : 'surface-card text-ink-2 hover:text-ink hover:border-[var(--border-strong)]'
+              }"
+            >
+              <span>${esc(zone)}</span>
+              <span class="font-mono text-[10.5px] ${active ? 'text-white/85' : 'text-muted'}">${cnt}</span>
+            </button>
+          `;
+        }).join('');
+
+        $('zoneChips').querySelectorAll('.zone-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.zone = btn.dataset.zone;
+            state.onlyPendingClaims = false;
+            renderAll();
+          });
+        });
+
+        const hasFilter =
+          state.zone !== 'All Campus' ||
+          state.type !== 'all' ||
+          state.category !== 'all' ||
+          state.status !== 'all' ||
+          state.search.trim() !== '' ||
+          state.onlyPendingClaims;
+        $('clearFiltersBtn').classList.toggle('hidden', !hasFilter);
+      }
+
+      function renderFilterControls() {
+        document.querySelectorAll('.type-tab').forEach((btn) => {
+          const active = btn.dataset.type === state.type;
+          btn.className = `type-tab px-3 py-1.5 rounded-[10px] text-[12px] font-semibold transition cursor-pointer ${
+            active ? 'surface-card text-ink shadow-sm' : 'text-muted hover:text-ink'
+          }`;
+        });
+        $('categoryFilter').value = state.category;
+        $('statusFilter').value = state.status;
+        $('sortFilter').value = state.sort;
+      }
+
+      function getFilteredReports() {
+        const q = state.search.trim().toLowerCase();
+        let list = state.reports.filter((r) => {
+          if (state.zone !== 'All Campus' && r.zone !== state.zone) return false;
+          if (state.type !== 'all' && r.type !== state.type) return false;
+          if (state.category !== 'all' && r.category !== state.category) return false;
+          if (state.status !== 'all' && r.status !== state.status) return false;
+          if (state.onlyPendingClaims && !(r.claims || []).some(c => c.status === 'Pending')) return false;
+          if (q) {
+            const hay = `${r.id} ${r.title} ${r.desc} ${r.zone} ${r.room} ${r.category} ${r.reporter}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (state.sort === 'match') {
+          list.sort((a, b) => {
+            const sa = state.aiMatches.get(a.id)?.score || 0;
+            const sb = state.aiMatches.get(b.id)?.score || 0;
+            return sb - sa || b.createdAt - a.createdAt;
+          });
+        } else {
+          list.sort((a, b) => b.createdAt - a.createdAt);
+        }
+        return list;
+      }
+
+      function renderFeed() {
+        const list = getFilteredReports();
+        $('feedCountPill').textContent = `(${list.length})`;
+        const isAdmin = state.role === 'admin';
+
+        if (list.length === 0) {
+          $('reportsFeed').innerHTML = `
+            <div class="surface-card rounded-2xl p-10 text-center">
+              <div class="w-11 h-11 rounded-2xl surface-subtle flex items-center justify-center mx-auto mb-3 text-muted">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-[16px] text-ink">No matching campus reports</h3>
+              <p class="text-[13px] text-muted mt-1 max-w-sm mx-auto">Try clearing your active filters or submit a new report so our AI matcher can monitor incoming items.</p>
+              <button type="button" id="emptyResetFiltersBtn" class="mt-4 h-9 px-4 rounded-xl bg-jecrc-600 hover:bg-jecrc-700 text-white text-[12.5px] font-semibold cursor-pointer">
+                Reset All Filters
+              </button>
+            </div>
+          `;
+          $('emptyResetFiltersBtn')?.addEventListener('click', resetFilters);
+          return;
+        }
+
+        $('reportsFeed').innerHTML = list.map((r) => {
+          const match = state.aiMatches.get(r.id);
+          const isFound = r.type === 'Found';
+          const pendingClaims = (r.claims || []).filter(c => c.status === 'Pending');
+          const typePill = isFound
+            ? 'bg-emerald-500/12 text-emerald-600 border-emerald-500/30'
+            : 'bg-jecrc-600/12 text-jecrc-600 border-jecrc-600/30';
+
+          const thumbHtml = r.photo
+            ? `<img src="${r.photo}" alt="${esc(r.title)}" class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-xl object-cover border border-hairline shrink-0" />`
+            : `<div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-xl surface-subtle flex items-center justify-center shrink-0 ${isFound ? 'text-emerald-600' : 'text-jecrc-600'}">${getCategorySvg(r.category)}</div>`;
+
+          const aiPillHtml = match
+            ? `<button type="button" data-inspect-id="${esc(r.id)}" class="inspect-match-btn ai-badge px-2.5 py-0.5 rounded-full font-mono text-[10.5px] font-bold inline-flex items-center gap-1 hover:opacity-90 transition cursor-pointer">
+                <span>✨ ${match.score}% AI Match</span>
+               </button>`
+            : '';
+
+          const studentClaimBtn = (!isAdmin && isFound && r.status !== 'Reunited')
+            ? `<button type="button" data-claim-id="${esc(r.id)}" class="open-claim-btn h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[12px] font-semibold transition cursor-pointer">
+                Claim This Item
+               </button>`
+            : '';
+
+          const adminControlsHtml = isAdmin
+            ? `
+              <div class="mt-3.5 pt-3.5 border-t border-hairline flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <select data-status-select="${esc(r.id)}" class="ui-input h-8 px-2.5 rounded-lg text-[12px] font-medium">
+                    ${STATUS_LIST.map(st => `<option value="${esc(st)}" ${r.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}
+                  </select>
+                  <button type="button" data-update-id="${esc(r.id)}" class="admin-update-btn h-8 px-3 rounded-lg bg-jecrc-600 hover:bg-jecrc-700 text-white text-[12px] font-semibold transition cursor-pointer">
+                    Update Status
+                  </button>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${state.pendingDeleteId === r.id
+                    ? `<button type="button" data-confirm-del="${esc(r.id)}" class="confirm-del-btn h-8 px-2.5 rounded-lg bg-jecrc-600 text-white text-[11.5px] font-semibold cursor-pointer">Confirm Delete</button>
+                       <button type="button" class="cancel-del-btn h-8 px-2.5 rounded-lg surface-subtle text-ink-2 text-[11.5px] font-semibold cursor-pointer">Cancel</button>`
+                    : `<button type="button" data-del-id="${esc(r.id)}" class="ask-del-btn h-8 px-2.5 rounded-lg surface-subtle hover:text-jecrc-600 text-muted text-[11.5px] font-semibold transition cursor-pointer">Delete</button>`
+                  }
+                </div>
+              </div>
+              ${(r.claims && r.claims.length > 0) ? `
+                <div class="mt-3 rounded-xl surface-subtle p-3 space-y-2">
+                  <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted">Submitted Ownership Claims (${r.claims.length})</div>
+                  ${r.claims.map(cl => `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] pt-1.5 border-t border-hairline first:border-t-0 first:pt-0">
+                      <div>
+                        <span class="font-semibold text-ink">${esc(cl.name)}</span>
+                        <span class="font-mono text-[11px] text-muted ml-1">(${esc(cl.rollNo)})</span>
+                        <span class="ml-1.5 font-mono text-[10px] px-1.5 py-0.5 rounded ${cl.status === 'Approved' ? 'bg-emerald-500/15 text-emerald-600' : cl.status === 'Rejected' ? 'bg-jecrc-600/15 text-jecrc-600' : 'bg-amber-500/15 text-amber-600'}">${esc(cl.status)}</span>
+                        <p class="text-muted mt-0.5">"${esc(cl.proof)}"</p>
+                      </div>
+                      ${cl.status === 'Pending' ? `
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          <button type="button" data-approve-item="${esc(r.id)}" data-approve-claim="${esc(cl.claimId)}" class="approve-claim-btn h-7 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold cursor-pointer">Approve</button>
+                          <button type="button" data-reject-item="${esc(r.id)}" data-reject-claim="${esc(cl.claimId)}" class="reject-claim-btn h-7 px-2.5 rounded-lg surface-card text-jecrc-600 text-[11px] font-semibold cursor-pointer">Reject</button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            `
+            : '';
+
+          return `
+            <article id="card-${esc(r.id)}" class="surface-card card-interactive rounded-2xl p-4 sm:p-5">
+              <div class="flex items-start gap-3.5 sm:gap-4">
+                ${thumbHtml}
+                <div class="flex-1 min-w-0">
+                  <!-- Top Badges Row -->
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                    <span class="font-mono text-[11px] font-bold text-ink px-2 py-0.5 rounded-md surface-subtle">${esc(r.id)}</span>
+                    <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${typePill}">${esc(r.type)}</span>
+                    <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full border ${getStatusBadgeClasses(r.status)}">${esc(r.status)}</span>
+                    ${aiPillHtml}
+                    ${pendingClaims.length > 0 && isAdmin ? `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600">${pendingClaims.length} Pending Claim</span>` : ''}
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="font-display font-bold text-[16px] text-ink leading-snug">${esc(r.title)}</h3>
+
+                  <!-- Metadata Line -->
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-muted">
+                    <span class="font-medium text-ink-2">${esc(r.category)}</span>
+                    <span>•</span>
+                    <span>${esc(r.zone)}${r.room ? ` · ${esc(r.room)}` : ''}</span>
+                    <span>•</span>
+                    <span class="font-mono text-[11px]">${esc(r.date)}</span>
+                  </div>
+
+                  <!-- Description -->
+                  <p class="mt-2 text-[13px] text-ink-2 leading-relaxed">${esc(r.desc)}</p>
+
+                  <!-- Card Footer -->
+                  <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-[11.5px] text-muted flex items-center gap-1.5">
+                      <span>Logged by <strong class="text-ink-2 font-medium">${esc(r.reporter)}</strong></span>
+                      <span class="font-mono text-[10.5px] px-1.5 py-0.5 rounded surface-subtle">${isAdmin ? esc(r.rollNo) : esc(maskRoll(r.rollNo))}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      ${studentClaimBtn}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              ${adminControlsHtml}
+            </article>
+          `;
+        }).join('');
+
+        // Bind Card Event Listeners
+        $('reportsFeed').querySelectorAll('.inspect-match-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openMatchModal(btn.dataset.inspectId));
+        });
+        $('reportsFeed').querySelectorAll('.open-claim-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openClaimModal(btn.dataset.claimId));
+        });
+        $('reportsFeed').querySelectorAll('.admin-update-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.updateId;
+            const sel = $('reportsFeed').querySelector(`[data-status-select="${id}"]`);
+            if (sel) updateReportStatus(id, sel.value);
+          });
+        });
+        $('reportsFeed').querySelectorAll('.ask-del-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.pendingDeleteId = btn.dataset.delId;
+            renderFeed();
+          });
+        });
+        $('reportsFeed').querySelectorAll('.cancel-del-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.pendingDeleteId = null;
+            renderFeed();
+          });
+        });
+        $('reportsFeed').querySelectorAll('.confirm-del-btn').forEach((btn) => {
+          btn.addEventListener('click', () => deleteReport(btn.dataset.confirmDel));
+        });
+        $('reportsFeed').querySelectorAll('.approve-claim-btn').forEach((btn) => {
+          btn.addEventListener('click', () => handleClaimDecision(btn.dataset.approveItem, btn.dataset.approveClaim, 'Approved'));
+        });
+        $('reportsFeed').querySelectorAll('.reject-claim-btn').forEach((btn) => {
+          btn.addEventListener('click', () => handleClaimDecision(btn.dataset.rejectItem, btn.dataset.rejectClaim, 'Rejected'));
+        });
+      }
+
+      function renderStudentRadar() {
+        $('radarPairCount').textContent = state.aiPairs.length;
+        if (state.aiPairs.length === 0) {
+          $('radarPairsList').innerHTML = `
+            <div class="surface-subtle rounded-xl p-4 text-center text-[12px] text-muted">
+              No active Lost ↔ Found pairs detected right now. New reports are scanned automatically.
+            </div>
+          `;
+          return;
+        }
+
+        $('radarPairsList').innerHTML = state.aiPairs.map((pair) => `
+          <div class="surface-subtle rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-full ai-badge">✨ ${pair.score}% Match</span>
+              <span class="font-mono text-[10px] text-muted">${esc(pair.lost.zone)}</span>
+            </div>
+            <div class="text-[12.5px] leading-snug">
+              <div class="font-semibold text-ink truncate">${esc(pair.lost.title)}</div>
+              <div class="text-muted text-[11.5px] truncate">↔ ${esc(pair.found.title)}</div>
+            </div>
+            <button type="button" data-radar-id="${esc(pair.lost.id)}" class="radar-inspect-btn w-full h-8 rounded-lg surface-card hover:border-[var(--border-strong)] text-[12px] font-semibold text-ink transition cursor-pointer">
+              Inspect Pair →
+            </button>
+          </div>
+        `).join('');
+
+        $('radarPairsList').querySelectorAll('.radar-inspect-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openMatchModal(btn.dataset.radarId));
+        });
+      }
+
+      function renderAdminSidebar() {
+        // Pending Claims Queue
+        const pending = [];
+        state.reports.forEach((r) => {
+          (r.claims || []).forEach((cl) => {
+            if (cl.status === 'Pending') pending.push({ item: r, claim: cl });
+          });
+        });
+
+        $('claimsQueueCount').textContent = pending.length;
+        $('cmdPendingClaimsCount').textContent = pending.length;
+
+        if (pending.length === 0) {
+          $('claimsQueueList').innerHTML = `
+            <div class="surface-subtle rounded-xl p-4 text-center text-[12px] text-muted">
+              All student ownership claims have been processed.
+            </div>
+          `;
+        } else {
+          $('claimsQueueList').innerHTML = pending.map(({ item, claim }) => `
+            <div class="surface-subtle rounded-xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10.5px] font-bold text-ink">${esc(item.id)}</span>
+                <span class="font-mono text-[10px] text-amber-600 font-semibold">PENDING</span>
+              </div>
+              <div class="text-[12.5px] font-semibold text-ink leading-snug">${esc(item.title)}</div>
+              <div class="text-[11.5px] text-muted">
+                Claimant: <strong class="text-ink-2">${esc(claim.name)}</strong> (<span class="font-mono">${esc(claim.rollNo)}</span>)
+              </div>
+              <p class="text-[12px] text-ink-2 italic bg-[var(--bg-card)] border border-hairline rounded-lg p-2">"${esc(claim.proof)}"</p>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" data-q-approve-item="${esc(item.id)}" data-q-approve-claim="${esc(claim.claimId)}" class="q-approve-btn h-8 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11.5px] font-semibold cursor-pointer">
+                  Approve Handover
+                </button>
+                <button type="button" data-q-reject-item="${esc(item.id)}" data-q-reject-claim="${esc(claim.claimId)}" class="q-reject-btn h-8 rounded-lg surface-card hover:border-jecrc-600 text-jecrc-600 text-[11.5px] font-semibold cursor-pointer">
+                  Reject
+                </button>
+              </div>
+            </div>
+          `).join('');
+
+          $('claimsQueueList').querySelectorAll('.q-approve-btn').forEach((btn) => {
+            btn.addEventListener('click', () => handleClaimDecision(btn.dataset.qApproveItem, btn.dataset.qApproveClaim, 'Approved'));
+          });
+          $('claimsQueueList').querySelectorAll('.q-reject-btn').forEach((btn) => {
+            btn.addEventListener('click', () => handleClaimDecision(btn.dataset.qRejectItem, btn.dataset.qRejectClaim, 'Rejected'));
+          });
+        }
+
+        // Campus Hotspot Breakdown Bars
+        const zoneCounts = {};
+        state.reports.forEach(r => { zoneCounts[r.zone] = (zoneCounts[r.zone] || 0) + 1; });
+        const sortedZones = Object.entries(zoneCounts).sort((a, b) => b[1] - a[1]);
+        const maxCount = sortedZones[0]?.[1] || 1;
+
+        $('hotspotBars').innerHTML = sortedZones.map(([zone, count]) => {
+          const pct = Math.round((count / maxCount) * 100);
+          return `
+            <div>
+              <div class="flex items-center justify-between text-[12px] mb-1">
+                <span class="font-medium text-ink-2">${esc(zone)}</span>
+                <span class="font-mono text-[11px] font-semibold text-ink">${count}</span>
+              </div>
+              <div class="w-full h-2 rounded-full surface-subtle overflow-hidden">
+                <div class="h-full bg-jecrc-600 rounded-full transition-all duration-300" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* -----------------------------------------------------------------------
+         7. ACTIONS: REPORT, AI POLISH, CLAIM, MATCH MODAL, CSV EXPORT
+         ----------------------------------------------------------------------- */
+      function resetFilters() {
+        state.zone = 'All Campus';
+        state.type = 'all';
+        state.category = 'all';
+        state.status = 'all';
+        state.sort = 'newest';
+        state.search = '';
+        state.onlyPendingClaims = false;
+        $('globalSearch').value = '';
+        $('mobileSearch').value = '';
+        renderAll();
+      }
+
+      function openReportModal(defaultType) {
+        $('reportForm').reset();
+        $('fType').value = defaultType;
+        $('fDate').value = new Date().toISOString().slice(0, 10);
+        $('reportModalTitle').textContent = defaultType === 'Lost' ? 'Report a Lost Item' : 'Report a Found Item';
+        state.uploadedPhotoDataUrl = '';
+        $('photoPreviewWrap').classList.add('hidden');
+        $('photoPreviewWrap').classList.remove('flex');
+        $('photoHint').classList.remove('hidden');
+        $('reportModal').classList.remove('hidden');
+        setTimeout(() => $('fTitle').focus(), 40);
+      }
+
+      function closeReportModal() {
+        $('reportModal').classList.add('hidden');
+      }
+
+      // AI Smart-Fill / Polish Helper
+      function runAiPolish() {
+        const title = $('fTitle').value.trim();
+        const desc = $('fDesc').value.trim();
+        const combined = `${title} ${desc}`.toLowerCase();
+
+        if (!title && !desc) {
+          showToast('Type an item name or rough note first so AI can structure it.', 'amber');
+          $('fTitle').focus();
+          return;
+        }
+
+        // 1. Auto-detect Category
+        let suggestedCat = $('fCategory').value;
+        if (/calc|casio|airpod|earbud|charger|laptop|phone|mouse|pendrive|watch|headphone|usb|cable/.test(combined)) {
+          suggestedCat = 'Electronics';
+        } else if (/id card|wallet|atm|debit|aadhaar|metro|lanyard|card|license|purse/.test(combined)) {
+          suggestedCat = 'ID / Wallet / Cards';
+        } else if (/book|manual|notebook|register|notes|assignment|file|folder|pen/.test(combined)) {
+          suggestedCat = 'Books & Notes';
+        } else if (/key|keychain|bike|scooter|lock|hostel key/.test(combined)) {
+          suggestedCat = 'Keys';
+        } else if (/bottle|milton|cello|flask|thermos|umbrella|glasses|spectacles|cap/.test(combined)) {
+          suggestedCat = 'Bottles & Accessories';
+        } else if (/bag|backpack|pouch|tote|sling/.test(combined)) {
+          suggestedCat = 'Bags';
+        }
+        $('fCategory').value = suggestedCat;
+
+        // 2. Extract Color & Brand Tags
+        const colors = ['black', 'matte black', 'white', 'blue', 'red', 'silver', 'grey', 'gray', 'green', 'yellow', 'brown', 'pink', 'transparent'];
+        const brands = ['casio', 'milton', 'apple', 'lenovo', 'dell', 'hp', 'samsung', 'sony', 'boat', 'cello', 'wildcraft', 'nike', 'jecrc'];
+        const foundColors = colors.filter(c => combined.includes(c));
+        const foundBrands = brands.filter(b => combined.includes(b));
+
+        // 3. Polish Title capitalization
+        if (title) {
+          $('fTitle').value = title.replace(/\b[a-z]/g, ch => ch.toUpperCase());
+        }
+
+        // 4. Structure Description
+        const zone = $('fZone').value;
+        const room = $('fRoom').value.trim();
+        const tags = [
+          foundBrands.length ? `Brand: ${foundBrands[0].toUpperCase()}` : null,
+          foundColors.length ? `Color: ${foundColors[0]}` : null,
+          `Zone: ${zone}${room ? ` (${room})` : ''}`,
+        ].filter(Boolean).join(' | ');
+
+        const cleanBase = desc || `${$('fType').value} ${title || 'item'} reported at JECRC University ${zone}.`;
+        if (!cleanBase.includes('[AI Tags:')) {
+          $('fDesc').value = `${cleanBase.replace(/\.\s*$/, '')}. [AI Tags: ${tags}]`;
+        }
+
+        showToast(`AI Polish complete — classified as "${suggestedCat}" with structured tags.`, 'indigo');
+      }
+
+      function generateTicketId() {
+        let maxNum = 1008;
+        state.reports.forEach((r) => {
+          const m = String(r.id).match(/(\d+)$/);
+          if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+        });
+        return `B2Y-${maxNum + 1}`;
+      }
+
+      function openMatchModal(itemId) {
+        const match = state.aiMatches.get(itemId);
+        if (!match) return;
+        const itemA = state.reports.find(r => r.id === itemId);
+        const itemB = state.reports.find(r => r.id === match.pairId);
+        if (!itemA || !itemB) return;
+
+        const lost = itemA.type === 'Lost' ? itemA : itemB;
+        const found = itemA.type === 'Found' ? itemA : itemB;
+
+        $('matchModalScore').textContent = `✨ ${match.score}% AI Match`;
+
+        $('matchComparisonGrid').innerHTML = [lost, found].map((it) => {
+          const isF = it.type === 'Found';
+          return `
+            <div class="surface-subtle rounded-xl p-4 space-y-2 border ${isF ? 'border-emerald-500/30' : 'border-jecrc-600/30'}">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${isF ? 'bg-emerald-500/15 text-emerald-600' : 'bg-jecrc-600/15 text-jecrc-600'}">${it.type}</span>
+                <span class="font-mono text-[11px] font-semibold text-ink">${esc(it.id)}</span>
+              </div>
+              <h4 class="font-display font-bold text-[15px] text-ink leading-snug">${esc(it.title)}</h4>
+              <div class="text-[11.5px] text-muted">${esc(it.zone)}${it.room ? ` · ${esc(it.room)}` : ''}</div>
+              <p class="text-[12px] text-ink-2 leading-relaxed">${esc(it.desc)}</p>
+              <div class="font-mono text-[10.5px] text-muted pt-1 border-t border-hairline">
+                Logged: ${esc(it.date)} · ${esc(it.reporter)}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        $('matchSignalsList').innerHTML = match.signals.map((sig) => `
+          <div class="flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2 font-medium ${sig.matched ? 'text-ink' : 'text-muted'}">
+              <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${sig.matched ? 'bg-emerald-500/15 text-emerald-600' : 'surface-card text-muted'}">${sig.matched ? '✓' : '·'}</span>
+              <span>${esc(sig.label)}</span>
+            </span>
+            <span class="font-mono text-[11px] text-muted text-right">${esc(sig.detail)}</span>
+          </div>
+        `).join('');
+
+        if (state.role === 'admin') {
+          $('matchModalFooter').innerHTML = `
+            <button type="button" id="matchCloseFooterBtn" class="h-9 px-4 rounded-xl surface-subtle text-[12.5px] font-semibold text-ink-2 cursor-pointer">Close</button>
+            <button type="button" id="confirmAiPairBtn" class="h-9 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[12.5px] font-semibold cursor-pointer">
+              Confirm Match &amp; Mark Ready for Handover
+            </button>
+          `;
+          $('confirmAiPairBtn').addEventListener('click', () => {
+            lost.status = 'Ready for Handover';
+            found.status = 'Ready for Handover';
+            saveReports();
+            $('matchModal').classList.add('hidden');
+            renderAll();
+            showToast(`Confirmed pair ${lost.id} ↔ ${found.id}. Both marked Ready for Handover.`, 'emerald');
+          });
+        } else {
+          $('matchModalFooter').innerHTML = `
+            <button type="button" id="matchCloseFooterBtn" class="h-9 px-4 rounded-xl surface-subtle text-[12.5px] font-semibold text-ink-2 cursor-pointer">Close</button>
+            <button type="button" id="claimFromMatchBtn" class="h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[12.5px] font-semibold cursor-pointer">
+              Claim Matched Found Item (${esc(found.id)})
+            </button>
+          `;
+          $('claimFromMatchBtn').addEventListener('click', () => {
+            $('matchModal').classList.add('hidden');
+            openClaimModal(found.id);
+          });
+        }
+
+        $('matchCloseFooterBtn').addEventListener('click', () => $('matchModal').classList.add('hidden'));
+        $('matchModal').classList.remove('hidden');
+      }
+
+      function openClaimModal(itemId) {
+        const item = state.reports.find(r => r.id === itemId);
+        if (!item) return;
+        $('claimForm').reset();
+        $('claimItemId').value = item.id;
+        $('claimItemSummary').innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] font-bold text-ink">${esc(item.id)}</span>
+            <span class="font-mono text-[10px] text-emerald-600 font-semibold">${esc(item.zone)}</span>
+          </div>
+          <div class="font-semibold text-ink mt-0.5">${esc(item.title)}</div>
+        `;
+        $('claimModal').classList.remove('hidden');
+        setTimeout(() => $('cName').focus(), 40);
+      }
+
+      function updateReportStatus(id, newStatus) {
+        const item = state.reports.find(r => r.id === id);
+        if (!item) return;
+        item.status = newStatus;
+        saveReports();
+        renderAll();
+        showToast(`${id} updated to "${newStatus}".`, newStatus === 'Reunited' ? 'emerald' : 'default');
+      }
+
+      function deleteReport(id) {
+        state.reports = state.reports.filter(r => r.id !== id);
+        state.pendingDeleteId = null;
+        saveReports();
+        renderAll();
+        showToast(`Deleted report ${id} from DSW registry.`, 'amber');
+      }
+
+      function handleClaimDecision(itemId, claimId, decision) {
+        const item = state.reports.find(r => r.id === itemId);
+        if (!item) return;
+        const cl = (item.claims || []).find(c => c.claimId === claimId);
+        if (!cl) return;
+        cl.status = decision;
+        if (decision === 'Approved') {
+          item.status = 'Ready for Handover';
+          showToast(`Approved claim by ${cl.name} (${cl.rollNo}). ${item.id} is Ready for Handover.`, 'emerald');
+        } else {
+          showToast(`Rejected claim by ${cl.name} on ${item.id}.`, 'amber');
+        }
+        saveReports();
+        renderAll();
+      }
+
+      function exportCsv() {
+        const headers = ['Ticket ID', 'Type', 'Title', 'Category', 'JECRC Block', 'Room/Landmark', 'Date', 'Reporter', 'Roll No', 'Status', 'Pending Claims', 'Description'];
+        const rows = state.reports.map((r) => [
+          r.id,
+          r.type,
+          r.title,
+          r.category,
+          r.zone,
+          r.room || '',
+          r.date,
+          r.reporter,
+          r.rollNo,
+          r.status,
+          (r.claims || []).filter(c => c.status === 'Pending').length,
+          r.desc,
+        ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(','));
+
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `JECRC_Back2You_DSW_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        showToast(`Exported ${state.reports.length} campus reports to CSV.`, 'emerald');
+      }
+
+      /* -----------------------------------------------------------------------
+         8. EVENT BINDINGS
+         ----------------------------------------------------------------------- */
+      $('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        applyTheme();
+      });
+
+      $('roleStudentBtn').addEventListener('click', () => {
+        state.role = 'student';
+        state.onlyPendingClaims = false;
+        renderAll();
+      });
+
+      $('roleAdminBtn').addEventListener('click', () => {
+        state.role = 'admin';
+        renderAll();
+      });
+
+      $('brandResetBtn').addEventListener('click', resetFilters);
+      $('clearFiltersBtn').addEventListener('click', resetFilters);
+
+      // Search sync (desktop + mobile)
+      function handleSearchInput(val) {
+        state.search = val;
+        $('globalSearch').value = val;
+        $('mobileSearch').value = val;
+        renderAll();
+      }
+      $('globalSearch').addEventListener('input', e => handleSearchInput(e.target.value));
+      $('mobileSearch').addEventListener('input', e => handleSearchInput(e.target.value));
+
+      // Press '/' to focus quick search
+      window.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+          e.preventDefault();
+          $('globalSearch').focus();
+        } else if (e.key === 'Escape') {
+          closeReportModal();
+          $('matchModal').classList.add('hidden');
+          $('claimModal').classList.add('hidden');
+          $('infoModal').classList.add('hidden');
+        }
+      });
+
+      // Track Ticket ID
+      $('trackTicketForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = $('trackTicketInput').value.trim().toUpperCase();
+        if (!raw) {
+          showToast('Enter a Ticket ID such as B2Y-1001 to track.', 'amber');
+          return;
+        }
+        const match = state.reports.find(r => r.id.toUpperCase() === raw || r.id.toUpperCase().includes(raw));
+        if (!match) {
+          showToast(`No ticket found matching "${raw}".`, 'amber');
+          return;
+        }
+        resetFilters();
+        setTimeout(() => {
+          const card = document.getElementById(`card-${match.id}`);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.remove('ticket-flash');
+            void card.offsetWidth;
+            card.classList.add('ticket-flash');
+          }
+          showToast(`Ticket ${match.id}: Currently "${match.status}" (${match.zone}).`, 'indigo');
+        }, 60);
+      });
+
+      // Filters & Sort
+      document.querySelectorAll('.type-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.type = btn.dataset.type;
+          renderAll();
+        });
+      });
+      $('categoryFilter').addEventListener('change', e => { state.category = e.target.value; renderAll(); });
+      $('statusFilter').addEventListener('change', e => { state.status = e.target.value; renderAll(); });
+      $('sortFilter').addEventListener('change', e => { state.sort = e.target.value; renderAll(); });
+
+      // Report Modal
+      $('reportLostBtn').addEventListener('click', () => openReportModal('Lost'));
+      $('reportFoundBtn').addEventListener('click', () => openReportModal('Found'));
+      $('heroAddAdminBtn').addEventListener('click', () => openReportModal('Found'));
+      $('closeReportModal').addEventListener('click', closeReportModal);
+      $('cancelReportBtn').addEventListener('click', closeReportModal);
+      $('reportModal').addEventListener('click', e => { if (e.target === $('reportModal')) closeReportModal(); });
+      $('aiPolishBtn').addEventListener('click', runAiPolish);
+
+      // FileReader Image Upload with Canvas Downscale (keeps localStorage lean)
+      $('fPhoto').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 320;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            state.uploadedPhotoDataUrl = c.toDataURL('image/jpeg', 0.78);
+            $('photoPreviewImg').src = state.uploadedPhotoDataUrl;
+            $('photoPreviewWrap').classList.remove('hidden');
+            $('photoPreviewWrap').classList.add('flex');
+            $('photoHint').classList.add('hidden');
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      $('removePhotoBtn').addEventListener('click', () => {
+        state.uploadedPhotoDataUrl = '';
+        $('fPhoto').value = '';
+        $('photoPreviewWrap').classList.add('hidden');
+        $('photoPreviewWrap').classList.remove('flex');
+        $('photoHint').classList.remove('hidden');
+      });
+
+      // Submit New Report
+      $('reportForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newItem = {
+          id: generateTicketId(),
+          type: $('fType').value,
+          title: $('fTitle').value.trim(),
+          category: $('fCategory').value,
+          zone: $('fZone').value,
+          room: $('fRoom').value.trim(),
+          date: $('fDate').value,
+          reporter: $('fReporter').value.trim(),
+          rollNo: $('fRoll').value.trim().toUpperCase(),
+          desc: $('fDesc').value.trim(),
+          status: 'Submitted',
+          photo: state.uploadedPhotoDataUrl || '',
+          createdAt: Date.now(),
+          claims: [],
+        };
+
+        state.reports.unshift(newItem);
+        runAiMatchingEngine();
+
+        const instantMatch = state.aiMatches.get(newItem.id);
+        if (instantMatch && instantMatch.score >= 70) {
+          newItem.status = 'AI Matched';
+        }
+
+        saveReports();
+        closeReportModal();
+        resetFilters();
+
+        if (instantMatch) {
+          showToast(`Ticket ${newItem.id} created! ✨ Instant ${instantMatch.score}% AI Match detected with ${instantMatch.pairId}.`, 'indigo');
+        } else {
+          showToast(`Ticket ${newItem.id} submitted to JECRC DSW Helpdesk.`, 'emerald');
+        }
+      });
+
+      // Claim Modal
+      $('closeClaimModal').addEventListener('click', () => $('claimModal').classList.add('hidden'));
+      $('cancelClaimBtn').addEventListener('click', () => $('claimModal').classList.add('hidden'));
+      $('claimModal').addEventListener('click', e => { if (e.target === $('claimModal')) $('claimModal').classList.add('hidden'); });
+
+      $('claimForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const itemId = $('claimItemId').value;
+        const item = state.reports.find(r => r.id === itemId);
+        if (!item) return;
+
+        item.claims = item.claims || [];
+        item.claims.push({
+          claimId: `CLM-${Math.floor(100 + Math.random() * 900)}`,
+          name: $('cName').value.trim(),
+          rollNo: $('cRoll').value.trim().toUpperCase(),
+          proof: $('cProof').value.trim(),
+          status: 'Pending',
+          submittedAt: new Date().toISOString().slice(0, 10),
+        });
+        if (item.status === 'Submitted') item.status = 'Under Review';
+
+        saveReports();
+        $('claimModal').classList.add('hidden');
+        renderAll();
+        showToast(`Ownership claim submitted privately to DSW for ${item.id}.`, 'emerald');
+      });
+
+      // Match Modal Close
+      $('closeMatchModal').addEventListener('click', () => $('matchModal').classList.add('hidden'));
+      $('matchModal').addEventListener('click', e => { if (e.target === $('matchModal')) $('matchModal').classList.add('hidden'); });
+
+      // Project Info Modal
+      $('projectInfoBtn').addEventListener('click', () => $('infoModal').classList.remove('hidden'));
+      $('closeInfoModal').addEventListener('click', () => $('infoModal').classList.add('hidden'));
+      $('doneInfoBtn').addEventListener('click', () => $('infoModal').classList.add('hidden'));
+      $('infoModal').addEventListener('click', e => { if (e.target === $('infoModal')) $('infoModal').classList.add('hidden'); });
+
+      // DSW Admin Command Buttons
+      $('cmdMarkUnderReview').addEventListener('click', () => {
+        let count = 0;
+        state.reports.forEach((r) => {
+          if (r.status === 'Submitted') {
+            r.status = 'Under Review';
+            count++;
+          }
+        });
+        saveReports();
+        renderAll();
+        showToast(count > 0 ? `Moved ${count} submitted report(s) to Under Review.` : 'No reports currently in Submitted state.', 'default');
+      });
+
+      $('cmdFilterMatches').addEventListener('click', () => {
+        state.status = 'AI Matched';
+        state.onlyPendingClaims = false;
+        renderAll();
+        showToast('Filtered to AI Matched pairs.', 'indigo');
+      });
+
+      $('cmdViewPendingClaims').addEventListener('click', () => {
+        state.onlyPendingClaims = !state.onlyPendingClaims;
+        state.status = 'all';
+        renderAll();
+        showToast(state.onlyPendingClaims ? 'Showing items with pending ownership claims.' : 'Cleared pending claims filter.', 'default');
+      });
+
+      $('cmdExportCsv').addEventListener('click', exportCsv);
+      $('heroExportCsvBtn').addEventListener('click', exportCsv);
+
+      /* -----------------------------------------------------------------------
+         9. BOOTSTRAP
+         ----------------------------------------------------------------------- */
+      applyTheme();
+      renderAll();
+    })();
+  </script>
 </body>
 </html>
