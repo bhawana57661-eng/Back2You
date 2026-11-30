@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Back2You — JECRC University | Smart Lost &amp; Found Portal</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans (Display), Inter (UI), JetBrains Mono (Tickets & AI Metrics) -->
+  <!-- Google Fonts: Outfit (Headings), Poppins (Body & UI), JetBrains Mono (Tickets & AI Metrics) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,18 +17,31 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Outfit', 'Poppins', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
             jecrc: {
-              50: '#FEF2F2',
-              100: '#FEE2E2',
-              500: '#EF4444',
-              600: '#DC2626',
-              700: '#B91C1C',
-              800: '#991B1B',
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+              800: '#1E3A8A',
+            },
+            navy: {
+              800: '#1E293B',
+              900: '#0F172A',
+              950: '#080D1F',
+            },
+            lavender: {
+              50: '#F5F3FF',
+              100: '#EDE9FE',
+              200: '#DDD6FE',
+              300: '#C4B5FD',
+              400: '#A78BFA',
+              500: '#8B5CF6',
             },
           },
         },
@@ -38,45 +51,52 @@
 
   <style>
     /* =========================================================================
-       DESIGN TOKENS: CRISP SAAS LIGHT MODE (DEFAULT) & MATTE OBSIDIAN DARK MODE
+       DESIGN TOKENS: ROYAL BLUE, NAVY BLUE, WHITE & SOFT LAVENDER GLASSMORPHISM
        ========================================================================= */
     :root,
     html[data-theme="light"] {
-      --bg-canvas: #F8FAFC;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F1F5F9;
-      --bg-hover: #EEF2F6;
-      --bg-nav: rgba(255, 255, 255, 0.86);
-      --border-hairline: #E2E8F0;
-      --border-strong: #CBD5E1;
+      --bg-canvas: #F6F7FF;
+      --bg-card: rgba(255, 255, 255, 0.80);
+      --bg-card-solid: #FFFFFF;
+      --bg-subtle: rgba(237, 233, 254, 0.52);
+      --bg-hover: rgba(219, 234, 254, 0.55);
+      --bg-nav: rgba(255, 255, 255, 0.76);
+      --border-hairline: rgba(196, 181, 253, 0.42);
+      --border-strong: rgba(59, 130, 246, 0.45);
       --text-primary: #0F172A;
-      --text-secondary: #334155;
-      --text-muted: #64748B;
-      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
-      --card-shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
-      --modal-backdrop: rgba(15, 23, 42, 0.48);
-      --scroll-thumb: rgba(100, 116, 139, 0.25);
-      --scroll-thumb-hover: rgba(100, 116, 139, 0.45);
-      --hero-grad: radial-gradient(900px 320px at 85% -20%, rgba(220, 38, 38, 0.07), transparent 65%), radial-gradient(700px 280px at 15% -10%, rgba(79, 70, 229, 0.06), transparent 65%);
+      --text-secondary: #1E3A8A;
+      --text-muted: #5B6482;
+      --card-shadow: 0 4px 20px rgba(30, 58, 138, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --card-shadow-hover: 0 14px 34px rgba(37, 99, 235, 0.12), 0 4px 12px rgba(139, 92, 246, 0.08);
+      --modal-backdrop: rgba(15, 23, 42, 0.46);
+      --scroll-thumb: rgba(37, 99, 235, 0.22);
+      --scroll-thumb-hover: rgba(37, 99, 235, 0.45);
+      --hero-grad:
+        radial-gradient(960px 420px at 90% -10%, rgba(167, 139, 250, 0.28), transparent 62%),
+        radial-gradient(820px 380px at 8% -5%, rgba(37, 99, 235, 0.14), transparent 60%),
+        radial-gradient(640px 320px at 50% 100%, rgba(221, 214, 254, 0.25), transparent 65%);
     }
 
     html[data-theme="dark"] {
-      --bg-canvas: #09090B;
-      --bg-card: #111115;
-      --bg-subtle: #18181E;
-      --bg-hover: #1E1E26;
-      --bg-nav: rgba(9, 9, 11, 0.84);
-      --border-hairline: #22222A;
-      --border-strong: #32323E;
-      --text-primary: #F8FAFC;
-      --text-secondary: #CBD5E1;
-      --text-muted: #94A3B8;
-      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 16px rgba(0, 0, 0, 0.25);
-      --card-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
-      --modal-backdrop: rgba(0, 0, 0, 0.72);
-      --scroll-thumb: rgba(148, 163, 184, 0.22);
-      --scroll-thumb-hover: rgba(148, 163, 184, 0.42);
-      --hero-grad: radial-gradient(900px 340px at 85% -20%, rgba(220, 38, 38, 0.14), transparent 65%), radial-gradient(700px 280px at 15% -10%, rgba(79, 70, 229, 0.12), transparent 65%);
+      --bg-canvas: #070B19;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --bg-card-solid: #0F172A;
+      --bg-subtle: rgba(30, 41, 59, 0.72);
+      --bg-hover: rgba(37, 99, 235, 0.16);
+      --bg-nav: rgba(8, 13, 31, 0.80);
+      --border-hairline: rgba(167, 139, 250, 0.18);
+      --border-strong: rgba(96, 165, 250, 0.42);
+      --text-primary: #F8FAFF;
+      --text-secondary: #DBEAFE;
+      --text-muted: #94A3C0;
+      --card-shadow: 0 6px 24px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(167, 139, 250, 0.08);
+      --card-shadow-hover: 0 16px 38px rgba(37, 99, 235, 0.22), 0 0 0 1px rgba(167, 139, 250, 0.24);
+      --modal-backdrop: rgba(4, 7, 18, 0.76);
+      --scroll-thumb: rgba(167, 139, 250, 0.24);
+      --scroll-thumb-hover: rgba(167, 139, 250, 0.45);
+      --hero-grad:
+        radial-gradient(920px 400px at 88% -10%, rgba(37, 99, 235, 0.24), transparent 62%),
+        radial-gradient(760px 340px at 10% -5%, rgba(139, 92, 246, 0.20), transparent 60%);
     }
 
     *, *::before, *::after {
@@ -91,57 +111,91 @@
       margin: 0;
       background-color: var(--bg-canvas);
       background-image: var(--hero-grad);
+      background-attachment: fixed;
       background-repeat: no-repeat;
       color: var(--text-primary);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
     }
 
-    /* Semantic Surface Helpers */
+    /* Semantic Glassmorphic Surface Helpers */
     .surface-canvas { background-color: var(--bg-canvas); }
     .surface-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-hairline);
       box-shadow: var(--card-shadow);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
     }
     .surface-subtle {
       background-color: var(--bg-subtle);
       border: 1px solid var(--border-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     .surface-nav {
       background-color: var(--bg-nav);
       border-bottom: 1px solid var(--border-hairline);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
     }
     .text-ink { color: var(--text-primary); }
     .text-ink-2 { color: var(--text-secondary); }
     .text-muted { color: var(--text-muted); }
     .border-hairline { border-color: var(--border-hairline); }
 
+    /* Premium Gradient Accents */
+    .hero-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(237, 233, 254, 0.68) 55%, rgba(219, 234, 254, 0.72) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.42);
+      box-shadow: 0 12px 40px rgba(30, 58, 138, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+    }
+    html[data-theme="dark"] .hero-glass {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(23, 37, 84, 0.76) 55%, rgba(46, 16, 101, 0.42) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      box-shadow: 0 16px 46px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-royal {
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #4F46E5 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-royal:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.38);
+      filter: brightness(1.06);
+    }
+    .btn-royal:active { transform: scale(0.98); }
+
     .card-interactive {
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      will-change: transform;
     }
     .card-interactive:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
       box-shadow: var(--card-shadow-hover);
       border-color: var(--border-strong);
     }
 
     /* Inputs & Selects */
     .ui-input {
-      background-color: var(--bg-card);
+      background-color: var(--bg-card-solid);
       border: 1px solid var(--border-hairline);
       color: var(--text-primary);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
     }
     .ui-input:focus {
       outline: none;
-      border-color: #DC2626;
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.16);
     }
     .ui-input::placeholder {
       color: var(--text-muted);
@@ -171,34 +225,56 @@
       scrollbar-width: none;
     }
 
-    /* Modal Entrance Animation */
+    /* Lightweight GPU-Accelerated Animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      from { opacity: 0; transform: translateY(12px) scale(0.975); }
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
     .modal-panel {
-      animation: modalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Ticket Highlight Flash */
     @keyframes ticketPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
-      35%      { box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.35); border-color: #DC2626; }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+      35%      { box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.35); border-color: #2563EB; }
     }
     .ticket-flash {
       animation: ticketPulse 1.4s ease-out 2;
     }
 
-    /* AI Sparkle Shimmer Badge */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.65; transform: scale(1.18); }
+    }
+    .pulse-dot {
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* AI Sparkle Shimmer Badge (Royal Blue + Soft Lavender) */
     .ai-badge {
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.13) 0%, rgba(124, 58, 237, 0.15) 100%);
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      color: #4F46E5;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(167, 139, 250, 0.24) 100%);
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      color: #4338CA;
     }
     html[data-theme="dark"] .ai-badge {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22) 0%, rgba(139, 92, 246, 0.24) 100%);
-      border: 1px solid rgba(129, 140, 248, 0.42);
-      color: #A5B4FC;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.26) 0%, rgba(167, 139, 250, 0.22) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      color: #DDD6FE;
     }
   </style>
 </head>
@@ -212,18 +288,25 @@
       <!-- Brand Identity -->
       <div class="flex items-center gap-3 shrink-0">
         <button id="brandResetBtn" type="button" class="flex items-center gap-2.5 text-left group cursor-pointer" title="Reset filters">
-          <!-- Custom Inline SVG Logo Mark ("B2Y" in Crimson/Obsidian Squircle) -->
-          <svg class="w-9 h-9 rounded-xl shadow-sm transition-transform group-hover:scale-105 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Back2You Logo">
-            <rect width="40" height="40" rx="11" fill="#0F172A" />
-            <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10.25" stroke="#DC2626" stroke-opacity="0.45" stroke-width="1.5" />
-            <path d="M29 0H40V11L29 0Z" fill="#DC2626" opacity="0.9" />
-            <text x="19" y="25.5" text-anchor="middle" fill="#F8FAFC" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.5">B2Y</text>
-            <circle cx="33.5" cy="27.5" r="2.2" fill="#DC2626" />
+          <!-- Custom Inline SVG Logo Mark ("B2Y" in Navy/Royal Blue/Lavender Squircle) -->
+          <svg class="w-9 h-9 rounded-xl shadow-md transition-transform duration-200 group-hover:scale-105 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Back2You Logo">
+            <defs>
+              <linearGradient id="b2yGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0F172A" />
+                <stop offset="55%" stop-color="#1E3A8A" />
+                <stop offset="100%" stop-color="#2563EB" />
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="12" fill="url(#b2yGrad)" />
+            <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="11.25" stroke="#C4B5FD" stroke-opacity="0.55" stroke-width="1.5" />
+            <path d="M29 0H40V11L29 0Z" fill="#A78BFA" opacity="0.9" />
+            <text x="19" y="25.5" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, Poppins, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.5">B2Y</text>
+            <circle cx="33.5" cy="27.5" r="2.2" fill="#C4B5FD" />
           </svg>
           <div class="leading-tight">
-            <div class="font-display font-extrabold text-[16px] tracking-tight text-ink flex items-center gap-1.5">
+            <div class="font-display font-extrabold text-[17px] tracking-tight text-ink flex items-center gap-1.5">
               <span>Back2You</span>
-              <span class="hidden sm:inline-block font-mono text-[9.5px] font-semibold px-1.5 py-0.5 rounded bg-jecrc-600/10 text-jecrc-600 border border-jecrc-600/20">AI</span>
+              <span class="hidden sm:inline-block font-mono text-[9.5px] font-semibold px-1.5 py-0.5 rounded-md bg-lavender-100 text-jecrc-800 border border-lavender-300/70">AI</span>
             </div>
             <div class="font-mono text-[9.5px] tracking-[0.14em] uppercase text-muted">
               JECRC UNIVERSITY · JAIPUR
@@ -274,6 +357,26 @@
             <span id="navClaimDot" class="hidden w-1.5 h-1.5 rounded-full bg-jecrc-600"></span>
           </button>
         </div>
+
+        <!-- Sound Effects Toggle (Mute / Unmute) -->
+        <button
+          id="soundToggleBtn"
+          type="button"
+          title="Toggle UI Sound Effects"
+          aria-label="Toggle UI sound effects"
+          class="w-9 h-9 rounded-xl surface-subtle hover:border-[var(--border-strong)] flex items-center justify-center text-ink-2 hover:text-ink transition cursor-pointer"
+        >
+          <svg id="soundOnIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="soundOffIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
 
         <!-- Theme Toggle (Light / Dark) -->
         <button
@@ -335,27 +438,27 @@
     <!-- =======================================================================
          2. HERO & ACTION HEADER (STUDENT VIEW) / COMMAND BANNER (DSW ADMIN)
          ======================================================================= -->
-    <section class="surface-card rounded-2xl p-5 sm:p-6">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+    <section class="hero-glass rounded-3xl p-6 sm:p-8 animate-in relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full surface-subtle font-mono text-[10.5px] font-semibold tracking-wider uppercase text-muted mb-2.5">
-            <span id="heroStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full surface-card font-mono text-[10.5px] font-semibold tracking-wider uppercase text-ink-2 mb-3">
+            <span id="heroStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
             <span id="heroBadgeText">JECRC CAMPUS HELPDESK · LIVE AI MATCHING</span>
           </div>
-          <h1 id="heroTitle" class="font-display font-extrabold text-2xl sm:text-[28px] tracking-tight text-ink leading-tight">
+          <h1 id="heroTitle" class="font-display font-extrabold text-2xl sm:text-[32px] tracking-tight text-ink leading-tight">
             Good morning, JECRCian
           </h1>
-          <p id="heroSubtitle" class="mt-1.5 text-[14px] text-muted leading-relaxed">
+          <p id="heroSubtitle" class="mt-2 text-[14px] text-muted leading-relaxed">
             AI-assisted Lost &amp; Found portal for JECRC University. Verified and managed by the Department of Student Welfare (DSW).
           </p>
         </div>
 
         <!-- Student Action Cluster -->
-        <div id="studentHeroActions" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+        <div id="studentHeroActions" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
           <button
             id="reportLostBtn"
             type="button"
-            class="h-10 px-4 rounded-xl bg-jecrc-600 hover:bg-jecrc-700 text-white font-semibold text-[13px] flex items-center justify-center gap-2 shadow-sm transition cursor-pointer active:scale-[0.99]"
+            class="h-11 px-5 rounded-2xl btn-royal font-semibold text-[13px] flex items-center justify-center gap-2 cursor-pointer"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
@@ -365,7 +468,7 @@
           <button
             id="reportFoundBtn"
             type="button"
-            class="h-10 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[13px] flex items-center justify-center gap-2 shadow-sm transition cursor-pointer active:scale-[0.99]"
+            class="h-11 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-105 text-white font-semibold text-[13px] flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition cursor-pointer active:scale-[0.98]"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
@@ -375,11 +478,11 @@
         </div>
 
         <!-- DSW Admin Quick Banner Action -->
-        <div id="adminHeroActions" class="hidden flex-wrap items-center gap-2.5 shrink-0">
+        <div id="adminHeroActions" class="hidden flex-wrap items-center gap-3 shrink-0">
           <button
             id="heroExportCsvBtn"
             type="button"
-            class="h-10 px-4 rounded-xl surface-subtle hover:border-[var(--border-strong)] text-ink font-semibold text-[13px] flex items-center gap-2 transition cursor-pointer"
+            class="h-11 px-4 rounded-2xl surface-card hover:border-[var(--border-strong)] text-ink font-semibold text-[13px] flex items-center gap-2 transition cursor-pointer"
           >
             <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -391,7 +494,7 @@
           <button
             id="heroAddAdminBtn"
             type="button"
-            class="h-10 px-4 rounded-xl bg-jecrc-600 hover:bg-jecrc-700 text-white font-semibold text-[13px] flex items-center gap-2 shadow-sm transition cursor-pointer"
+            class="h-11 px-5 rounded-2xl btn-royal font-semibold text-[13px] flex items-center gap-2 cursor-pointer"
           >
             <span>+ Log Desk Item</span>
           </button>
@@ -430,45 +533,45 @@
     </section>
 
     <!-- 5 Clean KPI Stat Cards -->
-    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-      <div class="surface-card rounded-2xl p-4">
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 animate-in">
+      <div class="surface-card card-interactive rounded-2xl p-4 sm:p-5">
         <div class="text-[12px] font-medium text-muted">Total Reports</div>
-        <div id="kpiTotal" class="font-display font-extrabold text-2xl sm:text-[28px] text-ink mt-1 tabular-nums">0</div>
+        <div id="kpiTotal" class="font-display font-extrabold text-2xl sm:text-[30px] text-ink mt-1 tabular-nums">0</div>
         <div class="font-mono text-[10px] text-muted mt-1">ALL CAMPUS BLOCKS</div>
       </div>
 
-      <div class="surface-card rounded-2xl p-4">
+      <div class="surface-card card-interactive rounded-2xl p-4 sm:p-5">
         <div class="text-[12px] font-medium text-muted flex items-center justify-between">
           <span>Active Lost</span>
-          <span class="w-2 h-2 rounded-full bg-jecrc-600"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-jecrc-600 shadow-sm shadow-jecrc-600/40"></span>
         </div>
-        <div id="kpiLost" class="font-display font-extrabold text-2xl sm:text-[28px] text-ink mt-1 tabular-nums">0</div>
+        <div id="kpiLost" class="font-display font-extrabold text-2xl sm:text-[30px] text-ink mt-1 tabular-nums">0</div>
         <div class="font-mono text-[10px] text-jecrc-600 mt-1">SEEKING MATCH</div>
       </div>
 
-      <div class="surface-card rounded-2xl p-4">
+      <div class="surface-card card-interactive rounded-2xl p-4 sm:p-5">
         <div class="text-[12px] font-medium text-muted flex items-center justify-between">
           <span>Active Found</span>
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/40"></span>
         </div>
-        <div id="kpiFound" class="font-display font-extrabold text-2xl sm:text-[28px] text-ink mt-1 tabular-nums">0</div>
+        <div id="kpiFound" class="font-display font-extrabold text-2xl sm:text-[30px] text-ink mt-1 tabular-nums">0</div>
         <div class="font-mono text-[10px] text-emerald-600 mt-1">AT DSW / LOGGED</div>
       </div>
 
-      <div class="surface-card rounded-2xl p-4 relative overflow-hidden">
-        <div class="text-[12px] font-medium text-indigo-600 dark:text-indigo-400 flex items-center justify-between">
+      <div class="surface-card card-interactive rounded-2xl p-4 sm:p-5 relative overflow-hidden bg-gradient-to-br from-lavender-100/60 to-jecrc-50/60 dark:from-navy-800/70 dark:to-jecrc-800/30">
+        <div class="text-[12px] font-semibold text-jecrc-700 dark:text-lavender-300 flex items-center justify-between">
           <span>AI Matches Found</span>
-          <svg class="w-4 h-4 text-indigo-500" viewBox="0 0 24 24" fill="currentColor">
+          <svg class="w-4 h-4 text-lavender-500" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
           </svg>
         </div>
-        <div id="kpiMatches" class="font-display font-extrabold text-2xl sm:text-[28px] text-ink mt-1 tabular-nums">0</div>
-        <div class="font-mono text-[10px] text-indigo-500 mt-1">HIGH-CONFIDENCE PAIRS</div>
+        <div id="kpiMatches" class="font-display font-extrabold text-2xl sm:text-[30px] text-ink mt-1 tabular-nums">0</div>
+        <div class="font-mono text-[10px] text-jecrc-600 dark:text-lavender-300 mt-1">HIGH-CONFIDENCE PAIRS</div>
       </div>
 
-      <div class="surface-card rounded-2xl p-4 col-span-2 sm:col-span-1">
+      <div class="surface-card card-interactive rounded-2xl p-4 sm:p-5 col-span-2 sm:col-span-1">
         <div class="text-[12px] font-medium text-muted">Reunited Rate</div>
-        <div id="kpiReunited" class="font-display font-extrabold text-2xl sm:text-[28px] text-emerald-600 mt-1 tabular-nums">0%</div>
+        <div id="kpiReunited" class="font-display font-extrabold text-2xl sm:text-[30px] text-emerald-600 mt-1 tabular-nums">0%</div>
         <div class="font-mono text-[10px] text-muted mt-1">VERIFIED HANDOVERS</div>
       </div>
     </section>
@@ -607,18 +710,18 @@
           </div>
 
           <!-- Privacy & Safety Shield Card -->
-          <div class="rounded-2xl p-5 border border-emerald-500/25 bg-emerald-500/[0.06]">
+          <div class="surface-card rounded-3xl p-5 border border-jecrc-500/25 bg-gradient-to-br from-jecrc-50/70 via-white/70 to-lavender-100/70 dark:from-navy-800/80 dark:to-jecrc-800/30">
             <div class="flex items-start gap-3">
-              <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+              <div class="w-9 h-9 rounded-2xl bg-jecrc-600/12 text-jecrc-600 dark:text-lavender-300 flex items-center justify-center shrink-0 mt-0.5">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   <polyline points="9 12 11 14 15 10" />
                 </svg>
               </div>
               <div>
-                <h3 class="font-display font-bold text-[14px] text-ink">Privacy &amp; Safety Shield</h3>
-                <p class="text-[12px] text-ink-2 mt-1 leading-relaxed">
-                  Student phone numbers and personal emails are <strong>never displayed publicly</strong>. All ownership claims are verified exclusively by the JECRC Department of Student Welfare (DSW) using official Roll Numbers.
+                <h3 class="font-display font-bold text-[14.5px] text-ink">Privacy &amp; Safety Shield</h3>
+                <p class="text-[12px] text-muted mt-1 leading-relaxed">
+                  Student phone numbers and personal emails are <strong class="text-ink">never displayed publicly</strong>. All ownership claims are verified exclusively by the JECRC Department of Student Welfare (DSW) using official Roll Numbers.
                 </p>
               </div>
             </div>
@@ -743,7 +846,7 @@
        MODAL 1: REPORT LOST / FOUND ITEM (WITH AI SMART-FILL / POLISH)
        ========================================================================= -->
   <div id="reportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(5px);">
-    <div class="modal-panel surface-card rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+    <div class="modal-panel surface-card rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 sm:p-6">
       <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-hairline">
         <div>
           <span class="font-mono text-[10px] uppercase tracking-widest text-jecrc-600 font-semibold">JECRC DSW Helpdesk</span>
@@ -874,7 +977,7 @@
        MODAL 2: AI MATCH COMPARISON MODAL
        ========================================================================= -->
   <div id="matchModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(5px);">
-    <div class="modal-panel surface-card rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+    <div class="modal-panel surface-card rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-6">
       <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-hairline">
         <div class="flex items-center gap-2.5">
           <span class="w-9 h-9 rounded-xl ai-badge flex items-center justify-center">
@@ -916,7 +1019,7 @@
        MODAL 3: PRIVACY-FIRST OWNERSHIP CLAIM MODAL
        ========================================================================= -->
   <div id="claimModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(5px);">
-    <div class="modal-panel surface-card rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+    <div class="modal-panel surface-card rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6">
       <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-hairline">
         <div>
           <span class="font-mono text-[10px] uppercase tracking-widest text-emerald-600 font-semibold">Privacy-First Verification</span>
@@ -966,7 +1069,7 @@
        MODAL 4: PROJECT INFO & DDAL ASSIGNMENT 5 TEAM CREDITS
        ========================================================================= -->
   <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: var(--modal-backdrop); backdrop-filter: blur(5px);">
-    <div class="modal-panel surface-card rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+    <div class="modal-panel surface-card rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 sm:p-6">
       <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-hairline">
         <div>
           <span class="font-mono text-[10px] uppercase tracking-widest text-jecrc-600 font-semibold">Digital Data &amp; AI Literacy (DDAL)</span>
@@ -1507,16 +1610,82 @@
         return s.slice(0, 6) + '••' + s.slice(-2);
       }
 
+      /* Lightweight Web Audio API Sound Effects (Zero external files) */
+      const SOUND_KEY = 'back2you_sound_v1';
+      const SoundFX = (() => {
+        let ctx = null;
+        let muted = false;
+        try { muted = localStorage.getItem(SOUND_KEY) === 'muted'; } catch (_) {}
+
+        function ensureCtx() {
+          if (muted) return null;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!ctx) ctx = new AudioCtx();
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+          return ctx;
+        }
+
+        function tone(freqStart, freqEnd, duration, gainPeak, type = 'sine', delay = 0) {
+          try {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime + delay;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freqStart, now);
+            if (freqEnd && freqEnd !== freqStart) {
+              osc.frequency.exponentialRampToValueAtTime(freqEnd, now + duration);
+            }
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(gainPeak, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (_) {}
+        }
+
+        return {
+          isMuted: () => muted,
+          toggle() {
+            muted = !muted;
+            try { localStorage.setItem(SOUND_KEY, muted ? 'muted' : 'on'); } catch (_) {}
+            updateSoundUI();
+            if (!muted) this.click();
+          },
+          click()   { tone(720, 480, 0.045, 0.032, 'triangle'); },
+          popup()   { tone(460, 680, 0.11, 0.04, 'sine'); },
+          notify()  { tone(587.33, 587.33, 0.08, 0.035, 'sine', 0); tone(880, 880, 0.12, 0.038, 'sine', 0.07); },
+          success() {
+            tone(523.25, 523.25, 0.11, 0.045, 'sine', 0);
+            tone(659.25, 659.25, 0.11, 0.045, 'sine', 0.08);
+            tone(783.99, 1046.5, 0.20, 0.052, 'sine', 0.16);
+          },
+        };
+      })();
+
+      function updateSoundUI() {
+        const muted = SoundFX.isMuted();
+        $('soundOnIcon')?.classList.toggle('hidden', muted);
+        $('soundOffIcon')?.classList.toggle('hidden', !muted);
+      }
+
       function showToast(message, tone = 'default') {
+        if (tone === 'emerald') SoundFX.success();
+        else SoundFX.notify();
+
         const stack = $('toastStack');
         const toast = document.createElement('div');
         const dotColor =
           tone === 'emerald' ? 'bg-emerald-500' :
-          tone === 'indigo'  ? 'bg-indigo-500' :
+          tone === 'indigo'  ? 'bg-lavender-500' :
           tone === 'amber'   ? 'bg-amber-500' :
           'bg-jecrc-600';
 
-        toast.className = 'pointer-events-auto surface-card rounded-xl px-4 py-3 text-[12.5px] font-medium text-ink flex items-start gap-2.5 shadow-lg transition-all duration-200 translate-y-2 opacity-0';
+        toast.className = 'pointer-events-auto surface-card rounded-2xl px-4 py-3 text-[12.5px] font-medium text-ink flex items-start gap-2.5 shadow-xl transition-all duration-200 translate-y-2 opacity-0';
         toast.innerHTML = `
           <span class="w-2 h-2 rounded-full ${dotColor} mt-1.5 shrink-0"></span>
           <span class="leading-snug flex-1">${esc(message)}</span>
@@ -2019,6 +2188,7 @@
       }
 
       function openReportModal(defaultType) {
+        SoundFX.popup();
         $('reportForm').reset();
         $('fType').value = defaultType;
         $('fDate').value = new Date().toISOString().slice(0, 10);
@@ -2102,6 +2272,7 @@
       }
 
       function openMatchModal(itemId) {
+        SoundFX.popup();
         const match = state.aiMatches.get(itemId);
         if (!match) return;
         const itemA = state.reports.find(r => r.id === itemId);
@@ -2176,6 +2347,7 @@
       function openClaimModal(itemId) {
         const item = state.reports.find(r => r.id === itemId);
         if (!item) return;
+        SoundFX.popup();
         $('claimForm').reset();
         $('claimItemId').value = item.id;
         $('claimItemSummary').innerHTML = `
@@ -2458,6 +2630,7 @@
         });
 
         if (instantMatch) {
+          SoundFX.success();
           showToast(`Ticket ${newItem.id} created! ✨ Instant ${instantMatch.score}% AI Match detected with ${instantMatch.pairId}.`, 'indigo');
         } else {
           showToast(`Ticket ${newItem.id} submitted to JECRC DSW Helpdesk.`, 'emerald');
@@ -2515,7 +2688,10 @@
       $('matchModal').addEventListener('click', e => { if (e.target === $('matchModal')) $('matchModal').classList.add('hidden'); });
 
       // Project Info Modal
-      $('projectInfoBtn').addEventListener('click', () => $('infoModal').classList.remove('hidden'));
+      $('projectInfoBtn').addEventListener('click', () => {
+        SoundFX.popup();
+        $('infoModal').classList.remove('hidden');
+      });
       $('closeInfoModal').addEventListener('click', () => $('infoModal').classList.add('hidden'));
       $('doneInfoBtn').addEventListener('click', () => $('infoModal').classList.add('hidden'));
       $('infoModal').addEventListener('click', e => { if (e.target === $('infoModal')) $('infoModal').classList.add('hidden'); });
@@ -2589,10 +2765,21 @@
         showToast(ok ? 'Test event sent to Google Sheets! Check your Back2You_Feed tab.' : 'Failed to send test sync.', ok ? 'emerald' : 'amber');
       });
 
+      // Sound Toggle & Delegated Soft Click Sound
+      $('soundToggleBtn')?.addEventListener('click', () => SoundFX.toggle());
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('button, [role="tab"]');
+        if (!btn || btn.id === 'soundToggleBtn') return;
+        // Avoid double-chime on modal-open buttons
+        if (['reportLostBtn', 'reportFoundBtn', 'heroAddAdminBtn', 'projectInfoBtn'].includes(btn.id)) return;
+        SoundFX.click();
+      });
+
       /* -----------------------------------------------------------------------
          9. BOOTSTRAP
          ----------------------------------------------------------------------- */
       applyTheme();
+      updateSoundUI();
       updateCloudSyncUI();
       renderAll();
     })();
