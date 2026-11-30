@@ -1051,7 +1051,7 @@
       const STORAGE_KEY = 'back2you_jecrc_v2';
       const THEME_KEY   = 'back2you_jecrc_theme_v2';
       const CLOUD_SYNC_KEY = 'back2you_cloud_sync_url_v1';
-      const DEFAULT_CLOUD_SYNC_URL = '';
+      const DEFAULT_CLOUD_SYNC_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfRRkISzja1N6f6RKIlFBPk8L6-j5v_8erHLktxb2milSQJ9g/formResponse';
 
       const CAMPUS_ZONES = [
         'All Campus',
@@ -1282,10 +1282,45 @@
         }
       }
 
+      const FORM_ENTRY_MAP = {
+        eventType: 'entry.1844764394',
+        ticketId: 'entry.733291388',
+        itemType: 'entry.134580123',
+        category: 'entry.170712140',
+        title: 'entry.113168693',
+        zone: 'entry.801751514',
+        reporterName: 'entry.351224285',
+        rollNo: 'entry.1457712840',
+        notifyEmail: 'entry.1801822377',
+        matchScore: 'entry.1914409148',
+        notes: 'entry.1398410841',
+      };
+
       async function syncToCloudSheet(eventType, payload) {
         const url = getCloudSyncUrl();
         if (!url) return false;
         try {
+          if (url.includes('docs.google.com/forms')) {
+            const formBody = new URLSearchParams();
+            formBody.append(FORM_ENTRY_MAP.eventType, String(eventType || ''));
+            formBody.append(FORM_ENTRY_MAP.ticketId, String(payload?.ticketId || ''));
+            formBody.append(FORM_ENTRY_MAP.itemType, String(payload?.itemType || ''));
+            formBody.append(FORM_ENTRY_MAP.category, String(payload?.category || ''));
+            formBody.append(FORM_ENTRY_MAP.title, String(payload?.title || ''));
+            formBody.append(FORM_ENTRY_MAP.zone, String(payload?.zone || ''));
+            formBody.append(FORM_ENTRY_MAP.reporterName, String(payload?.reporterName || ''));
+            formBody.append(FORM_ENTRY_MAP.rollNo, String(payload?.rollNo || ''));
+            formBody.append(FORM_ENTRY_MAP.notifyEmail, String(payload?.notifyEmail || ''));
+            formBody.append(FORM_ENTRY_MAP.matchScore, String(payload?.matchScore ?? ''));
+            formBody.append(FORM_ENTRY_MAP.notes, String(payload?.notes || ''));
+            await fetch(url, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+              body: formBody.toString(),
+            });
+            return true;
+          }
           await fetch(url, {
             method: 'POST',
             mode: 'no-cors',
