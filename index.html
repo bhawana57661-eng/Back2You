@@ -679,6 +679,36 @@
               <!-- Populated dynamically -->
             </div>
           </div>
+
+          <!-- Google Sheets + Zapier AI Alerts Pipeline -->
+          <div class="surface-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display font-bold text-[15px] text-ink leading-tight">Zapier AI &amp; Sheets Sync</h2>
+                <p class="font-mono text-[10px] text-muted uppercase tracking-wider">FREE TIER · FORM → SHEET → GMAIL</p>
+              </div>
+              <span id="cloudSyncStatusBadge" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full surface-subtle text-muted">
+                OFFLINE
+              </span>
+            </div>
+            <p class="text-[12px] text-muted leading-relaxed">
+              Paste your free Google Apps Script Web App URL to log reports &amp; claims to Google Sheets so your Zapier AI Agent sends Gmail alerts.
+            </p>
+            <input
+              id="cloudSyncUrlInput"
+              type="url"
+              placeholder="https://script.google.com/macros/s/.../exec"
+              class="ui-input w-full h-9 px-3 rounded-xl font-mono text-[11.5px]"
+            />
+            <div class="flex items-center gap-2">
+              <button id="saveCloudSyncBtn" type="button" class="flex-1 h-9 px-3 rounded-xl bg-jecrc-600 hover:bg-jecrc-700 text-white text-[12px] font-semibold transition cursor-pointer">
+                Save Endpoint
+              </button>
+              <button id="testCloudSyncBtn" type="button" class="h-9 px-3 rounded-xl surface-subtle hover:border-[var(--border-strong)] text-ink text-[12px] font-semibold transition cursor-pointer">
+                Test Sync
+              </button>
+            </div>
+          </div>
         </div>
       </aside>
     </div>
@@ -796,6 +826,11 @@
         </div>
 
         <div>
+          <label for="fEmail" class="block text-[12px] font-semibold text-ink-2 mb-1">Private Notification Email <span class="text-muted font-normal">(optional — for AI match alerts)</span></label>
+          <input id="fEmail" type="email" placeholder="e.g. student@jecrcu.edu.in (never shown publicly)" class="ui-input w-full h-10 px-3 rounded-xl text-[13px]" />
+        </div>
+
+        <div>
           <label for="fDesc" class="block text-[12px] font-semibold text-ink-2 mb-1">Detailed Description *</label>
           <textarea id="fDesc" rows="3" required placeholder="Color, brand, stickers, scratches, or unique identifying features..." class="ui-input w-full p-3 rounded-xl text-[13px] resize-y"></textarea>
         </div>
@@ -905,6 +940,10 @@
           <input id="cRoll" type="text" required placeholder="e.g. 26BCON2022" class="ui-input w-full h-10 px-3 rounded-xl font-mono text-[13px] uppercase" />
         </div>
         <div>
+          <label for="cEmail" class="block text-[12px] font-semibold text-ink-2 mb-1">Private Notification Email <span class="text-muted font-normal">(optional — for handover alert)</span></label>
+          <input id="cEmail" type="email" placeholder="e.g. claimant@jecrcu.edu.in (kept private)" class="ui-input w-full h-10 px-3 rounded-xl text-[13px]" />
+        </div>
+        <div>
           <label for="cProof" class="block text-[12px] font-semibold text-ink-2 mb-1">Secret Identifying Proof *</label>
           <textarea id="cProof" rows="3" required placeholder="Describe hidden marks, wallpaper, contents inside, or exact purchase detail only the owner knows..." class="ui-input w-full p-3 rounded-xl text-[13px]"></textarea>
         </div>
@@ -1011,6 +1050,8 @@
          ----------------------------------------------------------------------- */
       const STORAGE_KEY = 'back2you_jecrc_v2';
       const THEME_KEY   = 'back2you_jecrc_theme_v2';
+      const CLOUD_SYNC_KEY = 'back2you_cloud_sync_url_v1';
+      const DEFAULT_CLOUD_SYNC_URL = '';
 
       const CAMPUS_ZONES = [
         'All Campus',
@@ -1214,6 +1255,50 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.reports));
         } catch (_) {
           showToast('Storage limit reached — saved without photo attachment.', 'amber');
+        }
+      }
+
+      function getCloudSyncUrl() {
+        try {
+          const saved = localStorage.getItem(CLOUD_SYNC_KEY);
+          if (saved && saved.trim()) return saved.trim();
+        } catch (_) {}
+        return DEFAULT_CLOUD_SYNC_URL;
+      }
+
+      function updateCloudSyncUI() {
+        const url = getCloudSyncUrl();
+        const badge = $('cloudSyncStatusBadge');
+        const input = $('cloudSyncUrlInput');
+        if (input && !input.value && url) input.value = url;
+        if (badge) {
+          if (url) {
+            badge.textContent = 'CONNECTED';
+            badge.className = 'font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 border border-emerald-500/30';
+          } else {
+            badge.textContent = 'SETUP NEEDED';
+            badge.className = 'font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/12 text-amber-600 border border-amber-500/30';
+          }
+        }
+      }
+
+      async function syncToCloudSheet(eventType, payload) {
+        const url = getCloudSyncUrl();
+        if (!url) return false;
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              timestamp: new Date().toISOString(),
+              eventType,
+              ...payload,
+            }),
+          });
+          return true;
+        } catch (_) {
+          return false;
         }
       }
 
@@ -2075,6 +2160,20 @@
         item.status = newStatus;
         saveReports();
         renderAll();
+        syncToCloudSheet('STATUS_UPDATED', {
+          ticketId: item.id,
+          type: item.type,
+          title: item.title,
+          category: item.category,
+          zone: item.zone,
+          room: item.room || '',
+          date: item.date,
+          reporterName: item.reporter,
+          rollNo: item.rollNo,
+          notificationEmail: item.email || '',
+          status: item.status,
+          description: item.desc,
+        });
         showToast(`${id} updated to "${newStatus}".`, newStatus === 'Reunited' ? 'emerald' : 'default');
       }
 
@@ -2100,6 +2199,22 @@
         }
         saveReports();
         renderAll();
+        syncToCloudSheet(decision === 'Approved' ? 'CLAIM_APPROVED' : 'CLAIM_REJECTED', {
+          ticketId: item.id,
+          type: item.type,
+          title: item.title,
+          category: item.category,
+          zone: item.zone,
+          room: item.room || '',
+          date: item.date,
+          reporterName: cl.name,
+          rollNo: cl.rollNo,
+          notificationEmail: cl.email || item.email || '',
+          status: item.status,
+          description: item.desc,
+          claimId: cl.claimId,
+          claimProof: cl.proof,
+        });
       }
 
       function exportCsv() {
@@ -2270,6 +2385,7 @@
           date: $('fDate').value,
           reporter: $('fReporter').value.trim(),
           rollNo: $('fRoll').value.trim().toUpperCase(),
+          email: $('fEmail').value.trim(),
           desc: $('fDesc').value.trim(),
           status: 'Submitted',
           photo: state.uploadedPhotoDataUrl || '',
@@ -2289,6 +2405,23 @@
         closeReportModal();
         resetFilters();
 
+        syncToCloudSheet(instantMatch ? 'AI_MATCH_DETECTED' : 'NEW_REPORT', {
+          ticketId: newItem.id,
+          type: newItem.type,
+          title: newItem.title,
+          category: newItem.category,
+          zone: newItem.zone,
+          room: newItem.room,
+          date: newItem.date,
+          reporterName: newItem.reporter,
+          rollNo: newItem.rollNo,
+          notificationEmail: newItem.email,
+          status: newItem.status,
+          matchScore: instantMatch ? instantMatch.score : '',
+          pairId: instantMatch ? instantMatch.pairId : '',
+          description: newItem.desc,
+        });
+
         if (instantMatch) {
           showToast(`Ticket ${newItem.id} created! ✨ Instant ${instantMatch.score}% AI Match detected with ${instantMatch.pairId}.`, 'indigo');
         } else {
@@ -2307,20 +2440,38 @@
         const item = state.reports.find(r => r.id === itemId);
         if (!item) return;
 
-        item.claims = item.claims || [];
-        item.claims.push({
+        const newClaim = {
           claimId: `CLM-${Math.floor(100 + Math.random() * 900)}`,
           name: $('cName').value.trim(),
           rollNo: $('cRoll').value.trim().toUpperCase(),
+          email: $('cEmail').value.trim(),
           proof: $('cProof').value.trim(),
           status: 'Pending',
           submittedAt: new Date().toISOString().slice(0, 10),
-        });
+        };
+        item.claims = item.claims || [];
+        item.claims.push(newClaim);
         if (item.status === 'Submitted') item.status = 'Under Review';
 
         saveReports();
         $('claimModal').classList.add('hidden');
         renderAll();
+        syncToCloudSheet('CLAIM_SUBMITTED', {
+          ticketId: item.id,
+          type: item.type,
+          title: item.title,
+          category: item.category,
+          zone: item.zone,
+          room: item.room || '',
+          date: item.date,
+          reporterName: newClaim.name,
+          rollNo: newClaim.rollNo,
+          notificationEmail: newClaim.email,
+          status: item.status,
+          description: item.desc,
+          claimId: newClaim.claimId,
+          claimProof: newClaim.proof,
+        });
         showToast(`Ownership claim submitted privately to DSW for ${item.id}.`, 'emerald');
       });
 
@@ -2365,10 +2516,49 @@
       $('cmdExportCsv').addEventListener('click', exportCsv);
       $('heroExportCsvBtn').addEventListener('click', exportCsv);
 
+      // Cloud Sync Endpoint Settings (DSW Admin)
+      $('saveCloudSyncBtn')?.addEventListener('click', () => {
+        const val = ($('cloudSyncUrlInput')?.value || '').trim();
+        if (val && !val.startsWith('https://script.google.com/')) {
+          showToast('Please enter a valid https://script.google.com/... Web App URL.', 'amber');
+          return;
+        }
+        try {
+          if (val) localStorage.setItem(CLOUD_SYNC_KEY, val);
+          else localStorage.removeItem(CLOUD_SYNC_KEY);
+        } catch (_) {}
+        updateCloudSyncUI();
+        showToast(val ? 'Google Sheets + Zapier AI sync endpoint saved.' : 'Cleared cloud sync endpoint.', val ? 'emerald' : 'default');
+      });
+
+      $('testCloudSyncBtn')?.addEventListener('click', async () => {
+        const url = getCloudSyncUrl();
+        if (!url) {
+          showToast('Save your Google Apps Script Web App URL first.', 'amber');
+          return;
+        }
+        const ok = await syncToCloudSheet('TEST_PING', {
+          ticketId: 'B2Y-TEST',
+          type: 'Found',
+          title: 'Back2You Cloud Sync Verification Ping',
+          category: 'Other',
+          zone: 'Admin Block',
+          room: 'DSW Helpdesk',
+          date: new Date().toISOString().slice(0, 10),
+          reporterName: 'Back2You Admin',
+          rollNo: 'DSW-TEST',
+          notificationEmail: '',
+          status: 'Submitted',
+          description: 'Test row sent from Back2You DSW Admin to verify Google Sheets -> Zapier AI -> Gmail.',
+        });
+        showToast(ok ? 'Test event sent to Google Sheets! Check your Back2You_Feed tab.' : 'Failed to send test sync.', ok ? 'emerald' : 'amber');
+      });
+
       /* -----------------------------------------------------------------------
          9. BOOTSTRAP
          ----------------------------------------------------------------------- */
       applyTheme();
+      updateCloudSyncUI();
       renderAll();
     })();
   </script>
